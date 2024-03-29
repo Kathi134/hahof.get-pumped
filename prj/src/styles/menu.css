@@ -1,0 +1,12 @@
+.react-icon {
+    vertical-align: middle;
+}
+
+a {
+    all: unset;
+}
+
+.logo {
+    color: var(--orange);
+    background-color: var(--royalblue);
+}

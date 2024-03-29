@@ -1,0 +1,10 @@
+.quote {
+    font-family: "Times New Roman";
+    text-align: center
+}
+
+.bottom {
+  position: absolute;
+  bottom: 0;
+  padding-bottom: 1rem;
+}
