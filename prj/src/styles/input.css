@@ -1,0 +1,38 @@
+label {
+    padding-top: 0.1rem;
+    padding-bottom: 1rem;
+    padding-left: 0.4rem;
+}
+
+input, textarea {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    font-size: 1rem;  
+    border: 1px solid var(--mediumgrey);
+    border-radius: 0.25rem;
+    outline: none;
+    padding: 0.469rem;
+    margin:1px;
+    caret-color : var(--darkgrey);
+}
+
+input:focus-visible, textarea:focus-visible {
+    margin: 0;
+    border: 2px solid var(--royalblue);
+}
+
+textarea {
+    resize: none;
+    height: 7rem;
+}
+
+input[type=number] {
+    width: 5rem;
+}
+
+.half {
+    width: 50%;
+}

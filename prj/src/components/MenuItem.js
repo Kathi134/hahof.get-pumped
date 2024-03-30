@@ -23,7 +23,7 @@ function MenuItem({destination, displayName}) {
 
     return (<>
         <NavLink to={`/${destination}`}> 
-            <div className='vertical-container'>
+            <div className='vertical-container center'>
                 <IconContext.Provider value={iconStyle}>
                     {MENU_ICONS[destination]}
                 </IconContext.Provider>

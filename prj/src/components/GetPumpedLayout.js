@@ -12,7 +12,7 @@ export default function GetPumpedLayout({children}) {
 
         {/* <RandomQuote /> */}
         <footer>
-            <nav className='horizontal-spread-container'>
+            <nav className='horizontal-container evenly'>
                 <MenuItem destination="" displayName="Home"/>
                 <MenuItem destination="schedules" displayName="Pläne"/>
                 <MenuItem destination="exercises" displayName="Übungen"/>

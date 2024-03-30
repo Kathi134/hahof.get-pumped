@@ -1,0 +1,34 @@
+const TIME_FACTORS = {
+    'very fast': 0.8,
+    'fast': 0.9,
+    'normal': 1,
+    'lengthy': 1.1,
+    'very lengthy': 1.2,
+};
+
+class Category {
+    constructor(name, timeFactorDescription) {
+        this.name = name;
+        this.timeFactor = TIME_FACTORS[timeFactorDescription];
+    }
+
+    static getTimeExpenditure(base, categories) {
+        return categories.length == 0
+            ? base
+            : base * categories.map(c => c.timeFactor)?.reduce((a,b) => a*b);
+    }
+}
+
+const CATEGORY_DUMP = [
+    new Category("Push", 'normal'),
+    new Category("Pull", 'normal'),
+    new Category("Legs", 'lengthy'),
+    new Category("Heavy-Weight", 'very lengthy'),
+    new Category("Light-Weight", 'fast'),
+    new Category("Machine", 'normal'),
+    new Category("Free", 'normal'),
+    new Category("Single-Arm/Leg", 'very lengthy'),
+    new Category("Simultan", 'normal'),
+].sort((a,b) => a.name.localeCompare(b.name));
+
+export {Category, CATEGORY_DUMP};
