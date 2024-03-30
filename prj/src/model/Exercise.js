@@ -2,11 +2,11 @@ import { nanoid } from 'nanoid';
 import { Category, findCategory } from './Category';
 
 class Exercise {
-    constructor(name, categories, timeExpenditure, description) {
+    constructor(name, categories, estimatedTime, description) {
         this.id = nanoid()
         this.name = name;
         this.categories = categories ?? [];
-        this.timeExpenditure = timeExpenditure !== 0 ? timeExpenditure
+        this.estimatedTime = estimatedTime !== 0 ? estimatedTime
             : Category.getTimeExpenditure(150, this.categories);
         this.description = description ?? "";
     }

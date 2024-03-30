@@ -1,14 +1,34 @@
-import CircleButton from "../components/input/CircleButton";
-import Back from "../components/Back";
+import { useRef } from "react";
+import { useUser } from "../context/UserContext";
+import '../styles/input.css';
+import EditAddTemplate from "../components/edit-add-views/EditAddTemplate";
+import { Schedule } from "../model/Schedule";
 
 export default function CreateSchedule() {
-    const parent = "/schedules"
+    const {user, setUser} = useUser();
+
+    const nameInput = useRef();
+    const amplituedeInput = useRef();
+
+    function addNewSchedule() {
+        const name = nameInput.current.value;
+        const amplitude = amplituedeInput.current.value;
+        
+        const newSchedule = new Schedule(name, amplitude);
+        const updatedUser = { ...user, schedules: [...user.schedules, newSchedule] };
+        setUser(updatedUser);
+    }
+
     return(<>
-        <div className="horizontal-container between">
-            <Back to={parent} />
-            <h1>Neuer Trainingsplan</h1>
-            <CircleButton icon="save" to={parent} />
-        </div>
+        <EditAddTemplate title="Neuer Trainingsplan" parent="/schedules" onSave={addNewSchedule}>
+            <form className="vertical-container">
+                <input type="text" name="name" ref={nameInput}/>
+                <label htmlFor="name">Name</label>
+
+                <span><input type="number" name="amplitude" ref={amplituedeInput} defaultValue={7}/> Tage</span>
+                <label htmlFor="amplitude">Trainingsamplitude</label>
+            </form>
+        </EditAddTemplate>
     </>);
 }
 
