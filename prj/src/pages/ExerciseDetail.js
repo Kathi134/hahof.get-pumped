@@ -28,6 +28,7 @@ export default function ExerciseDetail() {
             <h1>{exercise.name}</h1>
             {button}
         </div>
+        {/*TODO: add icons instead*/}
         <div>Dauer: {exercise.timeExpenditure} sekunden</div>
         <div>Tags: {exercise.categories.map(c => c.name+' ')}</div>
         <div className="justify top-margin">
