@@ -24,7 +24,7 @@ export default function ExerciseDetail() {
             <h2 className="first">Details</h2>
             <div className="horizontal-container">
                 <span className="icon-box padding-right"><IoTime color="var(--orange)" /></span>
-                <span>{exercise.estimatedTime} Sek.</span>
+                <span>{Math.floor(exercise.estimatedTime/60)}:{Math.floor(exercise.estimatedTime%60)} min / Satz</span> 
             </div>
             <div className="horizontal-container">
                 <span className="icon-box padding-right"><FaTags color="var(--orange)" /></span>
