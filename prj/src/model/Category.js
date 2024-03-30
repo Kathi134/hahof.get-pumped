@@ -22,14 +22,15 @@ class Category {
 const CATEGORY_DUMP = [
     new Category("Push", 'normal'),
     new Category("Pull", 'normal'),
-    new Category("Legs", 'lengthy'),
+    new Category("Beine", 'lengthy'),
     new Category("Heavy-Weight", 'very lengthy'),
     new Category("Light-Weight", 'fast'),
-    new Category("Machine", 'normal'),
-    new Category("Free", 'normal'),
+    new Category("Maschine", 'normal'),
+    new Category("Frei", 'lengthy'),
     new Category("Single-Arm/Leg", 'very lengthy'),
     new Category("Simultan", 'normal'),
-    new Category("Abs", "fast")
+    new Category("Bauch", "fast"),
+    new Category("Kabelzug", "normal")
 ].sort((a,b) => a.name.localeCompare(b.name));
 
 function findCategory(key) {
