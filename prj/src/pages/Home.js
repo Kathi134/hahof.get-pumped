@@ -6,7 +6,12 @@ import '../styles/calendar.css'
 import { useUser } from "../context/UserContext";
 
 export default function Home() {
-    const {user} = useUser();
+    const {user, setUser} = useUser();
+
+    function handleSelectionSave(value) {
+        const updatedUser = { ...user, activeSchedule: value };
+        setUser(updatedUser);
+    }
 
     return (<>
         <h1>Get Pumped!</h1>
@@ -14,7 +19,7 @@ export default function Home() {
         <Calendar className='padding-bottom' />
         <IconSelector 
             selectedValue={user.activeSchedule} options={user.schedules}
-            selectionCallback={user.setActiveSchedule.bind(user)}
+            selectionCallback={handleSelectionSave}
             fallbackSelectedValue="Kein aktiver Plan" em iconJSX={<VscFolderActive/>}
         />
     </>);

@@ -10,10 +10,6 @@ class User {
         this.activeSchedule = undefined;
     }
 
-    setActiveSchedule(schedule) {
-        this.activeSchedule = schedule;
-    }
-
     addExercise(exercise) {
         this.exercises = [...this.exercises, exercise]
     }

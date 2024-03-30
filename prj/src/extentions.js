@@ -19,6 +19,7 @@ export const useLocalStorage = (key, defaultValue) => {
   return [value, setValue];
 };
 
+
 // convert arbitrary object to <Select> compatible option
 export const convertToSelectOption = (object) => {
   return ({value: object, label: object.name})

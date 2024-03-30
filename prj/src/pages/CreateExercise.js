@@ -12,7 +12,7 @@ import '../styles/input.css';
 
 
 export default function CreateExercise() {
-    const {user} = useUser();
+    const {user, setUser} = useUser();
 
     const [estimatedTime, setEstimatedTime] = useState(150);
     const nameInput = useRef();
@@ -23,7 +23,10 @@ export default function CreateExercise() {
         const name = nameInput.current.value;
         const categories = categoryInput.current.getValue().map(x => x.value);
         const description = descriptionInput.current.value;
-        user.addExercise(new Exercise(name, categories, estimatedTime, description))
+        
+        const newExercise = new Exercise(name, categories, estimatedTime, description)
+        const updatedUser = { ...user, exercises: [...user.exercises, newExercise] };
+        setUser(updatedUser);
     }
 
     function handleCategoryChange(value) {

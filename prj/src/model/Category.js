@@ -13,9 +13,9 @@ class Category {
     }
 
     static getTimeExpenditure(base, categories) {
-        return categories.length == 0
+        return categories.length === 0
             ? base
-            : base * categories.map(c => c.timeFactor)?.reduce((a,b) => a*b);
+            : Math.round(base * categories.map(c => c.timeFactor)?.reduce((a,b) => a*b));
     }
 }
 
@@ -29,6 +29,11 @@ const CATEGORY_DUMP = [
     new Category("Free", 'normal'),
     new Category("Single-Arm/Leg", 'very lengthy'),
     new Category("Simultan", 'normal'),
+    new Category("Abs", "fast")
 ].sort((a,b) => a.name.localeCompare(b.name));
 
-export {Category, CATEGORY_DUMP};
+function findCategory(key) {
+    return CATEGORY_DUMP.filter(c => c.name === key)[0];
+}
+
+export {Category, CATEGORY_DUMP, findCategory};

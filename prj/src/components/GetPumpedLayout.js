@@ -5,7 +5,8 @@ import MenuItem from "./MenuItem";
 // import RandomQuote from './RandomQuote';
 
 export default function GetPumpedLayout({children}) {
-    return (<div id="box">
+    return (
+    <div id="box">
         <Header/>
 
         <main>{children}</main>

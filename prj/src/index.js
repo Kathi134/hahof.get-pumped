@@ -5,7 +5,7 @@ import App from './App';
 import { UserProvider } from './context/UserContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-localStorage.clear()
+// localStorage.clear()
 
 root.render(
   <React.StrictMode>

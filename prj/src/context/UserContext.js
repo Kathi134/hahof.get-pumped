@@ -10,7 +10,7 @@ export const useUser = () => {
 };
 
 export const UserProvider = ({ children }) => {
-  const [user, setUser] = useLocalStorage("user", new User());
+  const [user, setUser] = useLocalStorage("user", new User(), User);
 
   return (
     <UserContext.Provider value={{ user, setUser }}>

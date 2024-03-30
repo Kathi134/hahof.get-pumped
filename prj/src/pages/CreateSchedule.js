@@ -1,7 +1,7 @@
 import CircleButton from "../components/input/CircleButton";
 import Back from "../components/Back";
 
-export default function() {
+export default function CreateSchedule() {
     const parent = "/schedules"
     return(<>
         <div className="horizontal-container between">

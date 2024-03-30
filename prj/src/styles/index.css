@@ -112,3 +112,15 @@ th, td {
   padding: 10px;
   color: var(--darkgrey);
 }
+
+.table-row-link {
+  display: contents;
+}
+
+.justify {
+  text-align: justify;
+}
+
+.top-margin {
+  margin-top: 1rem;
+}

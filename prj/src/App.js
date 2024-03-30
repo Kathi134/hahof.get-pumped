@@ -5,6 +5,8 @@ import Schedules from './pages/Schedules'
 import Exercises from './pages/Exercises';
 import CreateExercise from './pages/CreateExercise';
 import CreateSchedule from './pages/CreateSchedule';
+import ExerciseDetail from './pages/ExerciseDetail';
+import ScheduleDetail from './pages/ScheduleDetail';
 
 function App() {
   return (
@@ -14,7 +16,9 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/schedules" element={<Schedules />} />
           <Route path="/schedules/create" element={<CreateSchedule />} />
+          <Route path="/schedules/:id" element={<ScheduleDetail />} />
           <Route path="/exercises" element={<Exercises />} />
+          <Route path="/exercises/:id" element={<ExerciseDetail />} />
           <Route path="/exercises/create" element={<CreateExercise />} />
         </Routes>
       </GetPumpedLayout>
