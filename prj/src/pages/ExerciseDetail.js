@@ -4,6 +4,8 @@ import { useParams } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { useState } from "react";
 import IconSelector from "../components/input/IconSelector";
+import { FaTags } from "react-icons/fa6";
+import { IoTime } from "react-icons/io5";
 
 export default function ExerciseDetail() {
     const {id} = useParams();
@@ -28,12 +30,17 @@ export default function ExerciseDetail() {
             <h1>{exercise.name}</h1>
             {button}
         </div>
-        {/*TODO: add icons instead*/}
-        <div>Dauer: {exercise.timeExpenditure} sekunden</div>
-        <div>Tags: {exercise.categories.map(c => c.name+' ')}</div>
+
+        <div className="horizontal-container">
+            <span className="icon-box padding-right"><IoTime color="var(--orange)" /></span>
+            <span>{exercise.timeExpenditure} sekunden</span>
+        </div>
+        <div className="horizontal-container">
+            <span className="icon-box padding-right"><FaTags color="var(--orange)" /></span>
+            <span>{exercise.categories.map(c => c.name+' ')}</span>
+        </div>
         <div className="justify top-margin">
             {exercise.description}
-        </div><br />
-
+        </div>
     </>);
 }
