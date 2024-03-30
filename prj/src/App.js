@@ -7,6 +7,7 @@ import CreateExercise from './pages/CreateExercise';
 import CreateSchedule from './pages/CreateSchedule';
 import ExerciseDetail from './pages/ExerciseDetail';
 import ScheduleDetail from './pages/ScheduleDetail';
+import UserInfo from './pages/UserInfo';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <GetPumpedLayout>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/user" element={<UserInfo />} />
           <Route path="/schedules" element={<Schedules />} />
           <Route path="/schedules/create" element={<CreateSchedule />} />
           <Route path="/schedules/:id" element={<ScheduleDetail />} />
