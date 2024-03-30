@@ -4,6 +4,6 @@ export default function UserInfo() {
     const {user} = useUser();
 
     return (
-        <div className="centered-center">{user.id}</div>
+        <div className="centered-center">User-Id: {user.id}</div>
     );
 }
