@@ -19,6 +19,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     
     function renderFormContent() {
         // TODO: fix name required
+        // TODO: erzeuge eine kachel-schlange für die amplitude - pro kästchen soll eins der angelegten workouts ausgewählt werden können (jeder nur einmal)
         return (
             <form className="vertical-container">
                 <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
