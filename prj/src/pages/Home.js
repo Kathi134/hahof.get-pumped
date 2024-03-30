@@ -15,7 +15,7 @@ export default function Home() {
 
     return (<>
         <h1>Get Pumped!</h1>
-        <h2>Geplante Workouts</h2>
+        <h2 className="first">Geplante Workouts</h2>
         <Calendar className='padding-bottom' />
         <IconSelector 
             selectedValue={user.activeSchedule} options={user.schedules}

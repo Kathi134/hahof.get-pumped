@@ -43,17 +43,16 @@ dialog {
     border-radius: 0;
     padding: 1rem;
     border-radius: 0.25rem;
-    border: 1px solid var(--lightgrey);
+    border: 0px;
     width: 70%;
 }
   
 dialog::backdrop {
-    background-color: var(--transparent-darkgrey);
-    backdrop-filter: blur(0.1rem);
+    backdrop-filter: blur(0.15rem);
 }
   
 dialog p {
-    color: var(--mediumgrey);
+    color: var(--darkgrey);
     margin: 0;
     font-size: 1rem; 
     text-align: center;

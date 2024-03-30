@@ -2,8 +2,7 @@ import CircleButton from "../components/input/CircleButton";
 import Back from "../components/Back";
 import { useParams } from "react-router-dom";
 import { useUser } from "../context/UserContext";
-import { useState } from "react";
-import IconSelector from "../components/input/IconSelector";
+import { useEffect, useState } from "react";
 import { FaTags } from "react-icons/fa6";
 import { IoTime } from "react-icons/io5";
 
@@ -20,25 +19,30 @@ export default function ExerciseDetail() {
         // setUser(updatedUser);
     }
 
-    const button = isEditing 
-        ? <CircleButton icon="edit" effect={() => setIsEditing(true)} /> 
-        : <CircleButton icon="save" effect={handleSave} />
+    useEffect(() => {
+        console.log(isEditing)
+    }, [isEditing])
 
     return(<>
         <div className="horizontal-container between">
             <Back to='/exercises' />
             <h1>{exercise.name}</h1>
-            {button}
+            {isEditing 
+                ? <CircleButton icon="save" effect={handleSave} /> 
+                : <CircleButton icon="edit" effect={() => setIsEditing(true)} />}
         </div>
 
+        <h2 className="first">Details</h2>
         <div className="horizontal-container">
             <span className="icon-box padding-right"><IoTime color="var(--orange)" /></span>
-            <span>{exercise.timeExpenditure} sekunden</span>
+            <span>{exercise.timeExpenditure} Sek.</span>
         </div>
         <div className="horizontal-container">
             <span className="icon-box padding-right"><FaTags color="var(--orange)" /></span>
-            <span>{exercise.categories.map(c => c.name+' ')}</span>
+            <span>{exercise.categories.map(c => c.name).join(', ')}</span>
         </div>
+
+        <h2>Beschreibung</h2>
         <div className="justify top-margin">
             {exercise.description}
         </div>
