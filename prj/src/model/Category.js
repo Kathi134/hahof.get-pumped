@@ -20,21 +20,34 @@ class Category {
 }
 
 const CATEGORY_DUMP = [
+    // Art der Bewegung
     new Category("Push", 'normal'),
     new Category("Pull", 'normal'),
-    new Category("Beine", 'lengthy'),
-    new Category("Heavy-Weight", 'very lengthy'),
-    new Category("Light-Weight", 'fast'),
+    new Category("Stretch", 'very fast'),
+
+    // Maschine/Gerät
     new Category("Maschine", 'normal'),
     new Category("Frei", 'lengthy'),
+    new Category("Kabelzug", "normal"),
+
+    // Ausführungs-Spezifika
     new Category("Single-Arm/Leg", 'very lengthy'),
     new Category("Simultan", 'normal'),
+    new Category("Heavy-Weight", 'very lengthy'),
+    new Category("Light-Weight", 'fast'),
+
+    // Muskelgruppe
+    new Category("Beine", 'lengthy'),
     new Category("Bauch", "fast"),
-    new Category("Kabelzug", "normal")
+    new Category("Arme", "fast"),
+    new Category("Rücken", "normal"),
+    new Category("Brust", "normal"),
+    new Category("Schultern", "normal"),
+    new Category("Glutes", 'lengthy'),
 ].sort((a,b) => a.name.localeCompare(b.name));
 
 function findCategory(key) {
-    return CATEGORY_DUMP.filter(c => c.name === key)[0];
+    return CATEGORY_DUMP.filter(c => c.name === key)[0] ?? {};
 }
 
 export {Category, CATEGORY_DUMP, findCategory};
