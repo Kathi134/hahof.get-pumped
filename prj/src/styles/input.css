@@ -36,3 +36,26 @@ input[type=number] {
 .half {
     width: 50%;
 }
+
+
+dialog {
+    font-size: 1rem;
+    border-radius: 0;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--lightgrey);
+    width: 70%;
+}
+  
+dialog::backdrop {
+    background-color: var(--transparent-darkgrey);
+    backdrop-filter: blur(0.1rem);
+}
+  
+dialog p {
+    color: var(--mediumgrey);
+    margin: 0;
+    font-size: 1rem; 
+    text-align: center;
+}
+  

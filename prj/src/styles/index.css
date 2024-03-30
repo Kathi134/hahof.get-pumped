@@ -6,6 +6,7 @@ html, body, #root {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--darkgrey)
 }
 
 code {
@@ -43,10 +44,13 @@ footer {
 :root {
   --orange: #ffa834;
   --royalblue: #2d4b5a;
+  --transparent-royalblue: #2d4b5a80;
   --lightgrey: #ebebeb;
   --mediumgrey: #aaaaaa;
   --darkgrey: #7a7a7a;
+  --transparent-darkgrey: #7a7a7a80;
   --black: #000000;
+  --transparent-black: #00000080;
 }
 
 .vertical-container {
@@ -56,6 +60,7 @@ footer {
 
 .center {
   align-items: center;
+  justify-content: center;
 }
 
 .horizontal-container {
@@ -91,6 +96,7 @@ footer {
 }
 
 h1 {
+  color: var(--black);
   font-size: 1.5rem;
 }
 
@@ -123,4 +129,16 @@ th, td {
 
 .top-margin {
   margin-top: 1rem;
+}
+
+.flex-item-extend {
+  flex: 1 1 auto;
+}
+
+.no-border {
+  border: none;
+}
+
+.black {
+  color: var(--black);
 }

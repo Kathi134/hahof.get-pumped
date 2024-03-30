@@ -27,7 +27,7 @@ function MenuItem({destination, displayName}) {
                 <IconContext.Provider value={iconStyle}>
                     {MENU_ICONS[destination]}
                 </IconContext.Provider>
-                <span className="non-link">{displayName}</span>
+                <span className="non-link black">{displayName}</span>
             </div>
         </NavLink>
     </>);

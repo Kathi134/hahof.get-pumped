@@ -5,8 +5,8 @@ import { IconContext } from 'react-icons';
 import { useUser } from "../context/UserContext";
 
 export default function Header() {
-    const iconStyle = {size: '2rem',}
-    const logoStyle = {...iconStyle, className: 'logo'}
+    const iconStyle = {color: 'var(--black)', size: '2rem',}
+    const logoStyle = {size: '2rem', className: 'logo'}
 
     const { user } = useUser();
     
