@@ -17,7 +17,7 @@ export default function ExerciseDetail() {
     return(<>
         {!isEditing 
           ? <><div className="horizontal-container between">
-                <Back to='/exercises' />
+                <Back />
                 <h1>{exercise.name}</h1>
                 <CircleButton icon="edit" effect={() => setIsEditing(true)} />
             </div>

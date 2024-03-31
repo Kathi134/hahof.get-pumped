@@ -16,7 +16,7 @@ export default function ScheduleDetail() {
     return(<> 
         {!isEditing
           ? <><div className="horizontal-container between">
-                <Back to={parent} />
+                <Back />
                 <h1>{schedule.name}</h1>
                 <CircleButton icon="edit" effect={() => setIsEditing(true)}/>
             </div>

@@ -75,7 +75,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
 
     const exerciseTitle = "Übung";
     return(<>
-        {add ? <EditAddTemplate title={`Neue ${exerciseTitle}`} onSave={saveNew} parent="/exercises">
+        {add ? <EditAddTemplate title={`Neue ${exerciseTitle}`} onSave={saveNew} parent="..">
             {renderFormContent()}
         </EditAddTemplate> : <></>}
         {edit ? <EditAddTemplate title={`${exerciseTitle} bearbeiten`} onSave={saveEdit} onBack={() => clearEdit()}>

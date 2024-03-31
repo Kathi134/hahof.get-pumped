@@ -58,9 +58,9 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
 
     const mainText = "Trainingsplan";
     // TODO: move this distinction between edit and add into edit add template -> beware of Neue(r)
-    // TODO: maybe refactor parent by using some react idiomatic way to get parent link
+    
     return(<>
-        {add ? <EditAddTemplate title={`Neuer ${mainText}`} onSave={saveNew} parent="/schedules">
+        {add ? <EditAddTemplate title={`Neuer ${mainText}`} onSave={saveNew} parent="..">
             {renderFormContent()}
         </EditAddTemplate> : <></>}
         {edit ? <EditAddTemplate title={`${mainText} bearbeiten`} onSave={saveEdit} onBack={() => clearEdit()}>

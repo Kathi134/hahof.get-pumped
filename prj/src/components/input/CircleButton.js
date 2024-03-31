@@ -1,17 +1,20 @@
 import { IoMdAddCircle } from "react-icons/io";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { RiEditCircleFill } from "react-icons/ri";
+import { HiPlus } from "react-icons/hi";
 import { Link } from "react-router-dom";
 
-const OPTION_ICONS = {
-    'add': <IoMdAddCircle color="var(--orange)" size="1.7rem"/>,
-    'save': <IoIosCheckmarkCircle color="var(--orange)" size="1.7rem"/>,
-    'edit': <RiEditCircleFill color="var(--orange)" size="1.7rem"/>,
-}
 
-export default function CircleButton({to, icon, effect}) {
+export default function CircleButton({to, icon, effect, color, size}) {
+    const OPTION_ICONS = {
+        'add': <IoMdAddCircle color={color ?? 'var(--orange)'} size={size ?? "1.7rem"}/>,
+        'save': <IoIosCheckmarkCircle color={color ?? 'var(--orange)'} size={size ?? "1.7rem"}/>,
+        'edit': <RiEditCircleFill color={color ?? 'var(--orange)'} size={size ?? "1.7rem"}/>,
+        'tiny-add': <HiPlus color={color ?? 'var(--orange)'} size={size ?? "1.7rem"}/>,
+    }
+
     return (<>
-        <Link to={to} className='icon-box' onClick={effect}>
+        <Link to={to} className='icon-box' onClick={effect} relative='path'>
             {OPTION_ICONS[icon]}
         </Link>
     </>);
