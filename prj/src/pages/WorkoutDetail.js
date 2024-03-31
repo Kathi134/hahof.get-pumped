@@ -27,7 +27,7 @@ export default function WorkoutDetail() {
             
             <h2>Übungen</h2>
             <table role="list"><tbody>
-                {workout.exercises.map(e => <tr key={e.id}> <td>{e['name']}</td> </tr> )}
+                {workout.exercises.map(e => <tr key={e.id}><td>{e['name']}</td></tr> )}
             </tbody></table>
 
         </>

@@ -4,7 +4,8 @@ import WEEKDAYS from '../../model/Weekday';
 import CircleButton from './CircleButton';
 import { Link } from 'react-router-dom';
 
-function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
+function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, createDestinationUrl }) {
+  
     function indexToText(index) {
         return numberOfSquares != 7 
             ? index+1
@@ -24,7 +25,7 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
                 <div className={`label ${objectAtIndex[i] ? 'marked' : ''}`}>
                     {objectAtIndex[i] 
                         ? <Link to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
-                        : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem"/>
+                        : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" to={`./create/${(i + (beginningDay ?? 0)) % numberOfSquares}`}/>
                     }
                 </div>
             </td>
