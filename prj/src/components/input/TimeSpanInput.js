@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export default function TimeSpanInput({time, setParentTime}) {
     const [minutes, setMinutes] = useState(Math.floor(time/60));
@@ -9,23 +9,21 @@ export default function TimeSpanInput({time, setParentTime}) {
         setSeconds(Math.floor(time % 60));
     }, [time]);
     
+    const updateValue = useCallback((minutes, seconds) => {
+        setParentTime(minutes*60 + seconds);
+    }, [setParentTime]);
 
-    function onMinutesChange(event) {
+    const onMinutesChange = useCallback((event) => {
         const newMinutes = Number(event.target.value);
         setMinutes(newMinutes);
         updateValue(newMinutes, seconds);
-    }
+    }, [setMinutes, updateValue, seconds]);
 
-    function onSecondsChange(event) {
+    const onSecondsChange = useCallback((event) => {
         const newSeconds = Number(event.target.value);
         setSeconds(newSeconds);
         updateValue(minutes, newSeconds);
-    }
-    
-    function updateValue(minutes, seconds) {
-        console.log()
-        setParentTime(minutes*60 + seconds);
-    }
+    }, [setSeconds, updateValue, minutes]);
 
     return (<>
         <span className="horizontal-container between">

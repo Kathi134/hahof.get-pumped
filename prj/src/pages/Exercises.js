@@ -1,15 +1,16 @@
 import List from '../components/List';
 import { useUser } from '../context/UserContext';
 import CircleButton from '../components/input/CircleButton';
+import { useCallback } from 'react';
 
 
 export default function Exercises() {
     const {user, setUser} = useUser();
 
-    function deleteExercise(exerciseToDelete) {
+    const deleteExercise = useCallback((exerciseToDelete) => {
         const updatedUser = {...user, exercises: user.exercises.filter(e => e.id !== exerciseToDelete.id)};
         setUser(updatedUser);
-    }
+    }, [user, setUser]);
 
     return (<>
         <div className='horizontal-container between'>

@@ -29,3 +29,5 @@ function App() {
 }
 
 export default App;
+
+// TODO: move model changes (create, read, update, delete) to models -> return the updated user Entity -> setUser() in each component (or maybe even global with a hook?)

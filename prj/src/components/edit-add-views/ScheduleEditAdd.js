@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useUser } from "../../context/UserContext";
 import { Schedule } from "../../model/Schedule";
 import '../../styles/input.css';
@@ -32,16 +32,17 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     }
 
     // TODO: idea: generalize it using an array of functions that explain how to retrieve all relevant values
-    function saveNew() {
+    const saveNew = useCallback(() => {
         const name = nameInput.current.value;
         const intervalDays = intervalInput.current.value;
         
         const newSchedule = new Schedule(name, intervalDays);
         const updatedUser = { ...user, schedules: [...user.schedules, newSchedule] };
         setUser(updatedUser);
-    }
+    }, [nameInput, intervalInput, setUser, user]);
+    // TODO: question: are useRefs ever changing? -> are they a dependency?
 
-    function saveEdit() {
+    const saveEdit = useCallback(() => {
         const name = nameInput.current.value;
         const intervalDays = intervalInput.current.value;
         
@@ -54,7 +55,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
         const updatedUser = { ...user, schedules: updatedSchedules };
         setUser(updatedUser);
         clearEdit();
-    }
+    }, [nameInput, intervalInput, user, targetItem, setUser, clearEdit]);
 
     const mainText = "Trainingsplan";
     // TODO: move this distinction between edit and add into edit add template -> beware of Neue(r)

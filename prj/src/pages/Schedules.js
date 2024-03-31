@@ -1,14 +1,15 @@
 import CircleButton from '../components/input/CircleButton';
 import { useUser } from '../context/UserContext';
 import List from '../components/List';
+import { useCallback } from 'react';
 
 export default function Schedules() {
     const {user, setUser} = useUser();
 
-    function deleteSchedule(target) {
+    const deleteSchedule = useCallback((target) => {
         const updatedUser = {...user, schedules: user.schedules.filter(s => s.id !== target.id)};
         setUser(updatedUser);
-    }
+    }, [user, setUser]);
 
     return (<>
         <div className='horizontal-container between'>

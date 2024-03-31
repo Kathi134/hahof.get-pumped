@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Select from 'react-select';
 import TimeSpanInput from "../input/TimeSpanInput";
 import { useUser } from "../../context/UserContext";
@@ -18,13 +18,13 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
     const categoryInput = useRef();
     const descriptionInput = useRef();
     
-    function renderFormContent() {
-        function handleCategoryChange(value) {
-            const categories = value.map(x => x.value);
-            const time = Category.getTimeExpenditure(150, categories);
-            setEstimatedTime(time);
-        }
+    const handleCategoryChange = useCallback((value) => {
+        const categories = value.map(x => x.value);
+        const time = Category.getTimeExpenditure(150, categories);
+        setEstimatedTime(time);
+    }, [setEstimatedTime]);
 
+    function renderFormContent() {
         // TODO: fix name required
         return (
             <form className="vertical-container">
@@ -47,7 +47,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
         );
     }
 
-    function saveNew() {
+    const saveNew = useCallback(() => {
         const name = nameInput.current.value;
         const categories = categoryInput.current.getValue().map(x => x.value);
         const description = descriptionInput.current.value;
@@ -55,23 +55,23 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
         const newExercise = new Exercise(name, categories, estimatedTime, description)
         const updatedUser = { ...user, exercises: [...user.exercises, newExercise] };
         setUser(updatedUser);
-    }
+    }, [nameInput, categoryInput, descriptionInput, estimatedTime, user, setUser]);
 
-    function saveEdit() {
+    const saveEdit = useCallback(() => {
         const name = nameInput.current.value;
         const categories = categoryInput.current.getValue().map(x => x.value);
         const description = descriptionInput.current.value;
         
         const updatedExercises = user.exercises.map(e => {
             if(e.id === targetItem.id) { // keep e's id but update all values
-                return {...e, name:name, categories: categories, estimatedTime: estimatedTime, description: description}
+                return {...e, name, categories, estimatedTime, description}
             }
             return e;
         })
         const updatedUser = { ...user, exercises: updatedExercises };
         setUser(updatedUser);
         clearEdit();
-    }
+    }, [nameInput, categoryInput, descriptionInput, estimatedTime, user, setUser, clearEdit, targetItem]);
 
     const exerciseTitle = "Übung";
     return(<>
