@@ -40,7 +40,6 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
         const updatedUser = { ...user, schedules: [...user.schedules, newSchedule] };
         setUser(updatedUser);
     }, [nameInput, intervalInput, setUser, user]);
-    // TODO: question: are useRefs ever changing? -> are they a dependency?
 
     const saveEdit = useCallback(() => {
         const name = nameInput.current.value;
