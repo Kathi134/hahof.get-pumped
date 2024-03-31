@@ -1,17 +1,18 @@
 import '../styles/index.css'
-import '../styles/menu.css'
 import Header from './Header';
 import MenuItem from "./MenuItem";
+import '../styles/menu.css'
 // import RandomQuote from './RandomQuote';
 
 export default function GetPumpedLayout({children}) {
-    return (
-    <div id="box">
+    return (<>
         <Header/>
 
-        <main>{children}</main>
+        <main>
+        <div id="children-container">{children}</div>
+        <div></div>
+        </main>
 
-        {/* <RandomQuote /> */}
         <footer>
             <nav className='horizontal-container evenly'>
                 <MenuItem destination="" displayName="Home"/>
@@ -19,5 +20,5 @@ export default function GetPumpedLayout({children}) {
                 <MenuItem destination="exercises" displayName="Übungen"/>
             </nav>
         </footer>
-    </div>);
+    </>);
 }
