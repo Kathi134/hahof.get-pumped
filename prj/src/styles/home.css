@@ -1,6 +1,7 @@
 .quote {
     font-family: "Times New Roman";
-    text-align: center
+    text-align: center;
+    color: var(--lightgrey);
 }
 
 .bottom {
