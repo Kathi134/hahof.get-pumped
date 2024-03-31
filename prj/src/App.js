@@ -6,6 +6,7 @@ import Exercises from './pages/Exercises';
 import ExerciseEditAdd from './components/edit-add-views/ExerciseEditAdd';
 import ExerciseDetail from './pages/ExerciseDetail';
 import ScheduleDetail from './pages/ScheduleDetail';
+import WorkoutDetail from './pages/WorkoutDetail';
 import UserInfo from './pages/UserInfo';
 import ScheduleEditAdd from './components/edit-add-views/ScheduleEditAdd';
 
@@ -19,6 +20,7 @@ function App() {
           <Route path="/schedules" element={<Schedules />} />
           <Route path="/schedules/create" element={<ScheduleEditAdd add/>} />
           <Route path="/schedules/:id" element={<ScheduleDetail />} />
+          <Route path="/schedules/:sId/:wId" element={<WorkoutDetail />} />
           <Route path="/exercises" element={<Exercises />} />
           <Route path="/exercises/:id" element={<ExerciseDetail />} />
           <Route path="/exercises/create" element={<ExerciseEditAdd add/>} />
