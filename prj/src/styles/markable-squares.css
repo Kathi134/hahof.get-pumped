@@ -1,0 +1,52 @@
+.chain-container th, .chain-container td {
+    border: none;
+}
+
+.chain-container {
+    border: none;
+}
+
+.square-container {
+    width: 1.5rem;
+    height: 1.5rem;
+    aspect-ratio: 1 / 1;
+    text-align: center;
+    padding: 0;
+}
+
+.square {
+    margin: 0.1rem;
+    height: 2.3rem;
+    width: 2.3rem;
+    background-color: var(--lightgrey);
+    color: var(--darkgrey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.square.marked {
+    background-color: var(--royalblue);
+    color: white;
+}
+
+.label-container {
+    height: 1.5rem;
+    padding: 0;
+    padding-left: 0.1rem;
+}
+
+.label {
+    margin: 0.1rem;
+    margin-left: 0;
+    padding-left: 0.5rem;
+    height: 2.3rem;
+    /* background-color: var(--lightgrey); */
+    display: flex;
+    align-items: center;
+}
+
+.label.marked {
+    height: 2.2rem;
+    border: 1px solid var(--lightgrey)
+}
