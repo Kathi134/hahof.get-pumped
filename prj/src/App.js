@@ -6,7 +6,7 @@ import Exercises from './pages/Exercises';
 import ExerciseEditAdd from './components/edit-add-views/ExerciseEditAdd';
 import ExerciseDetail from './pages/ExerciseDetail';
 import ScheduleDetail from './pages/ScheduleDetail';
-import CreateWorkoutForSchedule from './pages/CreateWorkoutForSchedule';
+import WorkoutEditAdd from "./components/edit-add-views/WorkoutEditAdd";
 import WorkoutDetail from './pages/WorkoutDetail';
 import UserInfo from './pages/UserInfo';
 import ScheduleEditAdd from './components/edit-add-views/ScheduleEditAdd';
@@ -21,7 +21,7 @@ function App() {
           <Route path="/schedules" element={<Schedules />} />
           <Route path="/schedules/create" element={<ScheduleEditAdd add/>} />
           <Route path="/schedules/:id" element={<ScheduleDetail />} />
-          <Route path="/schedules/:id/create/:day" element={<CreateWorkoutForSchedule />} />
+          <Route path="/schedules/:id/create?" element={<WorkoutEditAdd add/>} />
           <Route path="/schedules/:sId/:wId" element={<WorkoutDetail />} />
           <Route path="/exercises" element={<Exercises />} />
           <Route path="/exercises/:id" element={<ExerciseDetail />} />
@@ -35,6 +35,7 @@ function App() {
 export default App;
 
 // TODO: move model changes (create, read, update, delete) to models -> return the updated user Entity -> setUser() in each component (or maybe even global with a hook?)
+// functions might eb serializable with this.foo = () => {bar}
 
 // TODO: what is a dependency for useCallback? useRef? useState? useUser? only on calls of the function so why useUser?
 // TODO: refactor useCallback: wenn nur state Änderung F.24, useState immer als Dep (F.28)

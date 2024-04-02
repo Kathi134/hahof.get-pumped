@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { useState } from "react";
 import ScheduleEditAdd from "../components/edit-add-views/ScheduleEditAdd";
-import { GrPowerCycle } from "react-icons/gr";
 import { FaArrowsRotate } from "react-icons/fa6";
 import SquareChain from "../components/input/SquareChain";
 import WEEKDAYS from '../model/Weekday'

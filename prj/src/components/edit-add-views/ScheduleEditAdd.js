@@ -17,7 +17,7 @@ import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveCol
 
 export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     const {user, setUser} = useUser();
-    const [weekday, setWeekday] = useState(targetItem?.beginningDay ?? -1);
+    const [weekday, setWeekday] = useState(targetItem?.beginningDay ?? 0);
 
     const nameInput = useRef();
     const intervalInput = useRef();
@@ -31,7 +31,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
         // TODO: fix name required
         // TODO: erzeuge eine kachel-schlange für die amplitude - pro kästchen soll eins der angelegten workouts ausgewählt werden können (jeder nur einmal)
         const options = WEEKDAYS.fullGer.map((w, i) => ({value: i, label: w}))
-        const selectedOption = {value: weekday??-1, label: WEEKDAYS.fullGer[weekday] ?? 'Select ...'}
+        const selectedOption = {value: weekday, label: WEEKDAYS.fullGer[weekday]}
 
         return (
             <form className="vertical-container">

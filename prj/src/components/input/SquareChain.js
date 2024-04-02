@@ -4,10 +4,10 @@ import WEEKDAYS from '../../model/Weekday';
 import CircleButton from './CircleButton';
 import { Link } from 'react-router-dom';
 
-function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, createDestinationUrl }) {
+function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
   
     function indexToText(index) {
-        return numberOfSquares != 7 
+        return Number(numberOfSquares) !== 7 
             ? index+1
             : WEEKDAYS.abbrGer[(index+(beginningDay??0))%numberOfSquares]
     }
@@ -25,7 +25,8 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, createDesti
                 <div className={`label ${objectAtIndex[i] ? 'marked' : ''}`}>
                     {objectAtIndex[i] 
                         ? <Link to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
-                        : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" to={`./create/${(i + (beginningDay ?? 0)) % numberOfSquares}`}/>
+                        : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" 
+                            to={{pathname: './create', search: `?day=${(i + (beginningDay ?? 0)) % numberOfSquares}`}}/>
                     }
                 </div>
             </td>
@@ -36,4 +37,5 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, createDesti
 
 export default SquareChain;
 
-// todo: add x at end of row
+// TODO: add x at end of row
+// TODO: fix that whole row is clickable not only the text

@@ -3,15 +3,14 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import Back from "../components/edit-add-views/Back";
 import CircleButton from "../components/input/CircleButton";
-import List from "../components/List";
 
 export default function WorkoutDetail() {
     const {sId, wId} = useParams();
     const {user} = useUser();
-    const [isEditing, setIsEditing] = useState();
+    const [/*isEditing*/, setIsEditing] = useState();
 
     const schedule = user.schedules.find(s => s.id === sId);
-    const workout = schedule.workouts.find(w => w.id == wId);
+    const workout = schedule.workouts.find(w => w.id === wId);
 
     return(
         <>
