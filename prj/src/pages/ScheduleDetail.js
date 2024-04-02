@@ -4,11 +4,9 @@ import { useParams } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { useState } from "react";
 import ScheduleEditAdd from "../components/edit-add-views/ScheduleEditAdd";
-import { FaArrowsRotate } from "react-icons/fa6";
 import SquareChain from "../components/input/SquareChain";
 import WEEKDAYS from '../model/Weekday'
-import { FaArrowRightFromBracket } from "react-icons/fa6";
-
+import PropertyDisplay from "../components/PropertyDisplay";
 
 export default function ScheduleDetail() {
     const {id} = useParams();
@@ -29,15 +27,13 @@ export default function ScheduleDetail() {
             </div>
             
             <div className="horizontal-container">
-                <span className="horizontal-container half">
-                        <span className="icon-box padding-right"><FaArrowsRotate color="var(--orange)"/></span>
-                    <span>{schedule.intervalDays} Tage</span>
-                </span>
+                <PropertyDisplay icon='FaArrowsRotate' className='half'>
+                    {schedule.intervalDays} Tage
+                </PropertyDisplay>
                 {schedule.beginningDay !== undefined // explicit check for undefined because 0 is valid
-                  ? <span className="horizontal-container half">
-                        <span className="icon-box padding-right"><FaArrowRightFromBracket color="var(--orange)"/></span>
-                        <span>{WEEKDAYS.fullGer[schedule.beginningDay]}</span>
-                    </span>
+                  ? <PropertyDisplay icon='FaArrowRightFromBracket' className='half'>
+                        {WEEKDAYS.fullGer[schedule.beginningDay]}
+                    </PropertyDisplay>
                   : <></>
                 }
             </div>
