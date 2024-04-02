@@ -73,7 +73,8 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
 
     const saveNew = useCallback(() => {
         const name = nameInput.current.value;
-        const newWorkout = new Workout(name, day, workoutItems);
+        const categories = categoryInput.current.getValue().map(x => x.value);
+        const newWorkout = new Workout(name, day, categories, workoutItems);
         const updatedSchedule = { ...schedule, workouts: [...schedule.workouts, newWorkout]}
 
         const updatedSchedules = user.schedules.map(s => s.id === updatedSchedule.id ? updatedSchedule : s);
