@@ -3,19 +3,25 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import Back from "../components/edit-add-views/Back";
 import CircleButton from "../components/input/CircleButton";
-import { FaFolder, FaRegCalendarAlt, FaTags } from 'react-icons/fa'
-import { IoTime } from "react-icons/io5";
 import WorkoutEditAdd from "../components/edit-add-views/WorkoutEditAdd";
 import PropertyDisplay from "../components/PropertyDisplay";
-
+import SetList from "../components/SetList";
 
 export default function WorkoutDetail() {
     const {sId, wId} = useParams();
     const {user} = useUser();
     const [isEditing, setIsEditing] = useState(false);
+    const [idsWithDetailExpanded, setIdsWithDetailExpanded] = useState([]);
 
     const schedule = user.schedules.find(s => s.id === sId);
     const workout = schedule.workouts.find(w => w.id === wId);
+
+    function toggleDetails(id) {
+        const updatedIdsWithDetailExpanded = idsWithDetailExpanded.includes(id)
+            ? idsWithDetailExpanded.filter(i => i !== id)
+            : [...idsWithDetailExpanded, id];
+        setIdsWithDetailExpanded(updatedIdsWithDetailExpanded);
+    }
 
     return(!isEditing
        ? <>
@@ -41,7 +47,12 @@ export default function WorkoutDetail() {
             
             <h2>Übungen</h2>
             <table role="list"><tbody>
-                {workout.exercises.map(e => <tr key={e.id}><td>{e['name']}</td></tr> )}
+                {workout.workoutItems.map(wi => 
+                    <tr key={wi.id}><td>
+                        <div onClick={() => toggleDetails(wi.id)}>{wi.exercise.name}</div>
+                        {idsWithDetailExpanded.includes(wi.id) ? <SetList sets={wi.sets}/> : <></>}
+                    </td></tr>
+                )}
             </tbody></table>
         </>
       : <WorkoutEditAdd edit targetItem={workout} clearEdit={() => setIsEditing(false)} />
