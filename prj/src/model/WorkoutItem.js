@@ -1,8 +1,10 @@
+import { nanoid } from "nanoid";
 import { EXERCISE_DUMP } from "./Exercise";
 
 
 class WorkoutItem {
     constructor(exercise, sets) {
+        this.id = nanoid();
         this.exercise = exercise;
         this.sets = sets;
         this.usedTime = Number(sets.length) * Number(exercise.estimatedTime);
@@ -11,6 +13,7 @@ class WorkoutItem {
 
 class Set {
     constructor(weight, reps) {
+        this.id = nanoid();
         this.weight = weight;
         this.reps = reps;
     }

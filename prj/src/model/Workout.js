@@ -8,7 +8,7 @@ class Workout {
         this.pointOfTimeInInterval = pointOfTimeInInterval;
         this.workoutItems = workoutItems ?? [];
         this.exercises = this.workoutItems.map(wi => wi.exercise)
-        this.usedTime = this.workoutItems.map(wi => wi.usedTime).reduce((a,b) => a+b)
+        this.usedTime = this.workoutItems.map(wi => wi.usedTime).reduce((a,b) => a+b, 0)
     }
 }
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
-export default function TimeSpanInput({time, setParentTime}) {
+export default function TimeSpanInput({time, setParentTime, disabled}) {
     const [minutes, setMinutes] = useState(Math.floor(time/60));
     const [seconds, setSeconds] = useState(time%60);
 
@@ -28,11 +28,11 @@ export default function TimeSpanInput({time, setParentTime}) {
     return (<>
         <span className="horizontal-container between">
             <span className="half">
-                <input type="number" step="1" name="minutes" value={minutes} onChange={onMinutesChange}/> 
+                <input disabled={disabled} type="number" step="1" name="minutes" value={minutes} onChange={onMinutesChange}/> 
                 <label htmlFor="minutes">min.</label>
             </span>
             <span className="half">
-                <input type="number" step="5" name="seconds" value={seconds} onChange={onSecondsChange}/> 
+                <input disabled={disabled} type="number" step="5" name="seconds" value={seconds} onChange={onSecondsChange}/> 
                 <label htmlFor="seconds">sec.</label>
             </span>
         </span>

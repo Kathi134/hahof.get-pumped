@@ -58,3 +58,42 @@ dialog p {
     text-align: center;
 }
   
+.save-next-to-select {
+    padding-top: 0.7rem;
+}
+
+#workoutitem-save-btn-container {
+    /* display: contents; */
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+}
+
+.border {
+    border: 1px solid var(--orange);
+}
+
+.add-set-btn {
+    color: var(--darkgrey);
+    border-radius: 1rem;
+    font-size: 1rem;
+    border: 1px solid var(--mediumgrey);
+    border-radius: 0.25rem;
+    outline: none;
+    padding: 0.469rem;
+    margin: 1px;
+}
+
+.no-bottom-padding {
+    padding-bottom: 0;
+}
+
+.sets {
+    border: 1px solid var(--mediumgrey);
+    border-radius: 0.25rem;
+    padding: 0.469rem;
+}
+
+.fixed-width {
+    width: 1.7rem;
+}
