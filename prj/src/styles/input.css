@@ -37,6 +37,9 @@ input[type=number] {
     width: 50%;
 }
 
+.third {
+    width: 35%;
+}
 
 dialog {
     font-size: 1rem;
@@ -89,6 +92,11 @@ dialog p {
 }
 
 .sets {
+    padding: 0.469rem;
+    padding-bottom: 0;
+}
+
+.sets.border {
     border: 1px solid var(--mediumgrey);
     border-radius: 0.25rem;
     padding: 0.469rem;

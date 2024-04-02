@@ -23,10 +23,11 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
     
     const nameInput = useRef();
     const categoryInput = useRef();
-    const [estimatedTime, setEstimatedTime] = useState(targetItem?.estimatedTime ?? 0);
-    const [workoutItems, setWorkoutItems] = useState([]);
+    const [estimatedTime, setEstimatedTime] = useState(targetItem?.usedTime ?? 0);
+    const [workoutItems, setWorkoutItems] = useState(targetItem?.workoutItems ?? []);
     
-    
+    const [idsWithDetailExpanded, setIdsWithDetailExpanded] = useState([]);
+
     const handleCategoryChange = useCallback((value) => {
         // TODO: order options in + workoutitem differently
     }, []);
@@ -36,14 +37,33 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
         setIsAddingWorkoutItem(true);
     }, [setIsAddingWorkoutItem]);
 
-    const handleItemSave = useCallback((item) => {
-        setIsAddingWorkoutItem(false);
-        const updatedWorkoutItems = [...workoutItems, item]
+    function save(updatedWorkoutItems) {
         setWorkoutItems(updatedWorkoutItems);
         setEstimatedTime(updatedWorkoutItems.map(w => Number(w.usedTime)).reduce((a,b) => a+b))
-    }, [setIsAddingWorkoutItem, setWorkoutItems, workoutItems, setEstimatedTime]);
+    }
+    
+    const handleItemAdd = useCallback((item) => {
+        setIsAddingWorkoutItem(false);
+        const updatedWorkoutItems = [...workoutItems, item]
+        save(updatedWorkoutItems)
+    }, [workoutItems]);
 
-    const renderFormContent = useCallback(() => {
+    const handleItemEditSave = useCallback((item) => {
+        const updatedIdsWithDetailExpanded = idsWithDetailExpanded.filter(i => i !== item.id)
+        setIdsWithDetailExpanded(updatedIdsWithDetailExpanded);
+
+        const updatedWorkoutItems = workoutItems.map(wi => wi.id === item.id ? item : wi);
+        save(updatedWorkoutItems)
+    }, [workoutItems])
+
+    function toggleDetails(id) {
+        const updatedIdsWithDetailExpanded = idsWithDetailExpanded.includes(id)
+            ? idsWithDetailExpanded.filter(i => i !== id)
+            : [...idsWithDetailExpanded, id];
+        setIdsWithDetailExpanded(updatedIdsWithDetailExpanded);
+    }
+
+    function renderFormContent() {
         return (
             <form className="vertical-container">
                 <h2 className="first">Details</h2> {/* TODO: maybe ausblendbar mit v */}
@@ -60,24 +80,30 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
 
                 <div className="horizontal-container">
                     <h2 className="padding-right">Übungen</h2>
-                    <CircleButton icon="add" effect={handleWorkoutItemAdd} className="top-margin" color="var(--mediumgrey)" size="1.1rem" />
+                    {isAddingWorkoutItem ? <></>
+                        : <CircleButton icon="add" effect={handleWorkoutItemAdd} className="top-margin" color="var(--mediumgrey)" size="1.1rem" />}
                 </div>
-                <table role="list"><tbody>
-                    {isAddingWorkoutItem ? <WorkoutItemEditAdd onSave={handleItemSave}/> : <></>}
-                    {workoutItems.map(w => <tr key={w.id}><td>{w.exercise.name}</td></tr> )}
-                </tbody></table>
-
+                <table role="list">{/*TODO: deletable */}
+                    <tbody>
+                        {isAddingWorkoutItem ? <WorkoutItemEditAdd add onSave={handleItemAdd} onBack={() => setIsAddingWorkoutItem(false)}/> : null}
+                        {workoutItems.map(wi => {return idsWithDetailExpanded.includes(wi.id) 
+                            ? <WorkoutItemEditAdd key={wi.id} edit onSave={handleItemEditSave} onBack={() => toggleDetails(wi.id)} targetItem={wi}/> 
+                            : <tr key={wi.id}><td><div onClick={() => toggleDetails(wi.id)}>{wi.exercise.name}</div></td></tr>
+                        })}
+                    </tbody>
+                </table>
             </form>
         );
-    }, [estimatedTime, handleCategoryChange, handleItemSave, handleWorkoutItemAdd, isAddingWorkoutItem, targetItem, workoutItems]);
+    }
 
     const saveNew = useCallback(() => {
         const name = nameInput.current.value;
         const categories = categoryInput.current.getValue().map(x => x.value);
         const newWorkout = new Workout(name, day, categories, workoutItems);
+        
         const updatedSchedule = { ...schedule, workouts: [...schedule.workouts, newWorkout]}
-
         const updatedSchedules = user.schedules.map(s => s.id === updatedSchedule.id ? updatedSchedule : s);
+
         const updatedUser = { ...user, schedules: updatedSchedules };
         setUser(updatedUser);
     }, [nameInput, day, workoutItems, schedule, user, setUser]);

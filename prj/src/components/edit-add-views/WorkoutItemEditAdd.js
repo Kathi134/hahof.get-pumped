@@ -8,35 +8,41 @@ import { useRef, useState } from 'react';
 import { useCallback } from 'react';
 import { Set, WorkoutItem } from '../../model/WorkoutItem';
 import AddSetButton from './AddSetButton';
-import { RxCross2 } from 'react-icons/rx';
-import { TbRepeat } from "react-icons/tb";
+import SetList from '../SetList';
+import { MdCancel } from 'react-icons/md';
 
-export default function WorkoutItemEditAdd({onSave}) {
+export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSave}) {
     const { user } = useUser();
     const exerciseOptions = user.exercises.map(convertToSelectOption);
     const newExerciseInput = useRef();
     const workingWeightInput = useRef();
     const topWeightInput = useRef();
-    const [sets, setSets] = useState([]);
+    const [sets, setSets] = useState(targetItem?.sets ?? []);
 
-    const handleExerciseAddSave = useCallback((event) => {
+    const save = useCallback((event) => {
         event.preventDefault();
         const exerciseSelection = newExerciseInput.current.getValue()[0]?.value;
 
         // TODO: check if there is a more idiomatic way to validate required fields/unmark them if dirty
         if(!exerciseSelection) {
-            // TODO: error message that exercise is required
+            // TODO: error feedback that exercise is required
+            console.error('no exerciseSelection')
             return;
         }
         if(sets.length === 0) {
-            // TODO: error message that at least one set is required
+            // TODO: error feedback that at least one set is required
+            console.error('no sets')
             return;
         }
 
-        const item = new WorkoutItem(exerciseSelection, sets);
-
+        const item = 
+            add ? new WorkoutItem(exerciseSelection, sets)
+            : edit ? {...targetItem, exerciseSelection, sets}
+            : {}
         onSave(item);
-    }, [newExerciseInput, sets, onSave]);
+
+    }, [newExerciseInput, sets, add, edit, targetItem, onSave]);
+
 
     const handleAddSetClick = useCallback((type) => {
         const value = type === 'top' 
@@ -55,14 +61,18 @@ export default function WorkoutItemEditAdd({onSave}) {
         setSets(sets.filter(s => s.id !== item.id));
     }
 
+    const text = 'Übung';
+
     return (<tr><td className='no-border vertical-container'>
         <div className='horizontal-container bottom-margin between'>
-            <h3>Neue Übung</h3>
-            <CircleButton icon="save" effect={handleExerciseAddSave} size="1.1rem"/>
+            <MdCancel onClick={onBack} color="var(--mediumgrey)" size="1.1rem"/>
+            { add ? <h3>Neue {text}</h3> : <></>}
+            { edit ? <h3>{text} bearbeiten</h3> : <></>}
+            <CircleButton icon="save" effect={save} size="1.1rem"/>
         </div>
 
-        {/* TODO: fix required */}
-        <Select name='exercise' options={exerciseOptions} ref={newExerciseInput} required
+        <Select name='exercise' options={exerciseOptions} ref={newExerciseInput} required 
+            defaultValue={edit ? convertToSelectOption(targetItem?.exercise) : []}
             className="flex-item-extend" styles={multiRemoveStyle} theme={selectTheme} />    
         <label htmlFor='exercise'>Übung</label>
 
@@ -87,25 +97,6 @@ export default function WorkoutItemEditAdd({onSave}) {
             <label htmlFor='sets' className={sets.length===0 ? 'no-bottom-padding' : ''}>Satz hinzufügen</label>
         </div>
         
-        {sets.length === 0 
-          ? <></>
-          : <>  <div className='vertical-container sets half'>
-                {sets.map(s => 
-                    <div key={s.id} className='horizontal-container between'>
-                        <div className='horizontal-container padding-right'>
-                            <div className='fixed-width center black'>{s.reps}</div> 
-                            <div className="icon-box"><TbRepeat/></div>
-                        </div>   
-                        <div className='horizontal-container'>
-                            <div className='fixed-width center black'>{s.weight}</div> 
-                            <span>&nbsp;kg</span>
-                        </div>
-                        <div className="icon-box" onClick={() => handleDeleteSetClick(s)}><RxCross2/></div>
-                    </div>
-                )}
-                </div>
-                <label className='no-bottom-padding'>Sätze</label>
-            </>
-        }
+        {sets.length !== 0 ? <SetList sets={sets} onDelete={handleDeleteSetClick} long/> : <></>}
     </td></tr>);
 }

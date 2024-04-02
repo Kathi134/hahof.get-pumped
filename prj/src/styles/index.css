@@ -188,3 +188,7 @@ th, td {
 .orange {
   color: var(--orange);
 }
+
+.test {
+  background-color: var(--orange);
+}
