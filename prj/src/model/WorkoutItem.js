@@ -1,5 +1,14 @@
 import { EXERCISE_DUMP } from "./Exercise";
 
+
+class WorkoutItem {
+    constructor(exercise, sets) {
+        this.exercise = exercise;
+        this.sets = sets;
+        this.usedTime = Number(sets.length) * Number(exercise.estimatedTime);
+    }
+}
+
 class Set {
     constructor(weight, reps) {
         this.weight = weight;
@@ -18,14 +27,6 @@ class Set {
         return new Set(weight, reps);
     }
 };
-
-class WorkoutItem {
-    constructor(exercise, sets) {
-        this.exercise = exercise;
-        this.sets = sets;
-        this.usedTime = Number(sets) * exercise.estimatedTime;
-    }
-}
 
 const WORKOUT_ITEM_DUMP = [
     // Push
