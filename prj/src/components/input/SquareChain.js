@@ -24,7 +24,7 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
             <td className="label-container">
                 <div className={`label ${objectAtIndex[i] ? 'marked' : ''}`}>
                     {objectAtIndex[i] 
-                        ? <Link to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
+                        ? <Link className='flex-item-extend' to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
                         : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" 
                             to={{pathname: './create', search: `?day=${(i + (beginningDay ?? 0)) % numberOfSquares}`}}/>
                     }
@@ -38,4 +38,3 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
 export default SquareChain;
 
 // TODO: add x at end of row
-// TODO: fix that whole row is clickable not only the text
