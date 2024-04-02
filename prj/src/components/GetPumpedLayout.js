@@ -10,7 +10,6 @@ export default function GetPumpedLayout({children}) {
 
         <main>
         <div id="children-container">{children}</div>
-        <div></div>
         </main>
 
         <footer>
