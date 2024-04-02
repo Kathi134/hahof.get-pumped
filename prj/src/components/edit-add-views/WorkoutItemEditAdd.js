@@ -19,14 +19,26 @@ export default function WorkoutItemEditAdd({onSave}) {
     const topWeightInput = useRef();
     const [sets, setSets] = useState([]);
 
-    const handleExerciseAddSave = useCallback(() => {
-        const exerciseSelection = newExerciseInput.current.getValue()[0].value;
+    const handleExerciseAddSave = useCallback((event) => {
+        event.preventDefault();
+        const exerciseSelection = newExerciseInput.current.getValue()[0]?.value;
+
+        // TODO: check if there is a more idiomatic way to validate required fields/unmark them if dirty
+        if(!exerciseSelection) {
+            // TODO: error message that exercise is required
+            return;
+        }
+        if(sets.length === 0) {
+            // TODO: error message that at least one set is required
+            return;
+        }
+
         const item = new WorkoutItem(exerciseSelection, sets);
 
         onSave(item);
     }, [newExerciseInput, sets, onSave]);
 
-    function handleAddSetClick(type){
+    const handleAddSetClick = useCallback((type) => {
         const value = type === 'top' 
             ? Number(topWeightInput.current.value)
             : Number(workingWeightInput.current.value);
@@ -37,7 +49,7 @@ export default function WorkoutItemEditAdd({onSave}) {
             'drop': Set.calculateDropSetFromWorkWeight(value),
         })[type];
         setSets([...sets, newSet]);
-    }
+    }, [topWeightInput, workingWeightInput, sets, setSets]);
     
     function handleDeleteSetClick(item) {
         setSets(sets.filter(s => s.id !== item.id));
