@@ -55,6 +55,6 @@ export default function WorkoutDetail() {
                 )}
             </tbody></table>
         </>
-      : <WorkoutEditAdd edit targetItem={workout} clearEdit={() => setIsEditing(false)} />
+      : <WorkoutEditAdd edit targetItem={workout} clearEdit={() => setIsEditing(false)} forSchedule={schedule}/>
     );
 }

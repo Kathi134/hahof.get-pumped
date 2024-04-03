@@ -14,12 +14,13 @@ import { useUser } from "../../context/UserContext";
 import { RxCross2 } from "react-icons/rx";
 import Dialog from "../input/Dialog";
 
-export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
+export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSchedule}) {
     const [searchParams] = useSearchParams();
     const day = Number(searchParams.get('day'));
     const {user, setUser} = useUser();
     const {id} = useParams();
-    const schedule = user.schedules.find(s => s.id === id);
+    const schedule = forSchedule ?? user.schedules.find(s => s.id === id);
+    console.dir(schedule)
 
     const [isAddingWorkoutItem, setIsAddingWorkoutItem] = useState(false);
     const [itemToDelete, setItemToDelete] = useState({})
@@ -41,6 +42,11 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
         setIsAddingWorkoutItem(true);
     }, [setIsAddingWorkoutItem]);
 
+    const save = useCallback((updatedWorkoutItems) => {
+        setWorkoutItems(updatedWorkoutItems);
+        setEstimatedTime(updatedWorkoutItems.map(w => Number(w.usedTime)).reduce((a,b) => a+b))
+    }, [setWorkoutItems, setEstimatedTime]);
+
     const handleDeleteClick = useCallback((item) => {
         console.log('delete clicked'+ JSON.stringify(item))
         setItemToDelete(item);
@@ -52,17 +58,12 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
         save(updatedWorkoutItems)
         setItemToDelete({});
     }, [setItemToDelete, itemToDelete, workoutItems, save]);
-
-    function save(updatedWorkoutItems) {
-        setWorkoutItems(updatedWorkoutItems);
-        setEstimatedTime(updatedWorkoutItems.map(w => Number(w.usedTime)).reduce((a,b) => a+b))
-    }
     
     const handleItemAdd = useCallback((item) => {
         setIsAddingWorkoutItem(false);
         const updatedWorkoutItems = [...workoutItems, item]
         save(updatedWorkoutItems)
-    }, [workoutItems]);
+    }, [workoutItems, save]);
 
     const handleItemEditSave = useCallback((item) => {
         const updatedIdsWithDetailExpanded = idsWithDetailExpanded.filter(i => i !== item.id)
@@ -70,7 +71,7 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
 
         const updatedWorkoutItems = workoutItems.map(wi => wi.id === item.id ? item : wi);
         save(updatedWorkoutItems)
-    }, [workoutItems, idsWithDetailExpanded])
+    }, [workoutItems, idsWithDetailExpanded, save])
 
     function toggleDetails(id) {
         const updatedIdsWithDetailExpanded = idsWithDetailExpanded.includes(id)
@@ -128,13 +129,25 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
         setUser(updatedUser);
     }, [nameInput, day, workoutItems, schedule, user, setUser]);
 
-    function saveEdit() {console.log("edit")}
+    const saveEdit = useCallback(() => {
+        const name = nameInput.current.value;
+        const categories = categoryInput.current.getValue().map(x => x.value);
+
+        const updatedWorkouts = schedule.workouts.map(w => w.id !== targetItem.id ? w 
+            : {...w, name, day, categories, workoutItems } )
+        const updatedSchedule = { ...schedule, workouts: updatedWorkouts}
+        const updatedSchedules = user.schedules.map(s => s.id === updatedSchedule.id ? updatedSchedule : s);
+
+        const updatedUser = { ...user, schedules: updatedSchedules };
+        setUser(updatedUser);
+        clearEdit();
+    }, [nameInput, day, workoutItems, schedule, user, setUser, targetItem, clearEdit])
 
     const mainText = "Workout";
     
     return(<>
         {add ? <EditAddTemplate title={`Neues ${mainText}`} onSave={saveNew} parent="..">
-            {renderFormContent()}
+            {renderFormContent()} {/*TODO: move renderFormContent in extra Component WorkoutForm */}
         </EditAddTemplate> : <></>}
         {edit ? <EditAddTemplate title={`${mainText} bearbeiten`} onSave={saveEdit} onBack={() => clearEdit()}>
             {renderFormContent()}
