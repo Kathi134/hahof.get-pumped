@@ -181,6 +181,10 @@ th, td {
   color: var(--black);
 }
 
+.royalblue {
+  color: var(--royalblue);
+}
+
 .right {
   float:right
 }

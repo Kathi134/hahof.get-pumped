@@ -7,11 +7,11 @@ export default function SetList({sets, onDelete, long}) {
             {sets.map(s => 
                 <div key={s.id} className='horizontal-container between'>
                     <div className='horizontal-container padding-right'>
-                        <div className='fixed-width center black'>{s.reps}</div> 
+                        <div className='fixed-width center royalblue'>{s.reps}</div> 
                         <div className="icon-box"><TbRepeat/></div>
                     </div>   
                     <div className='horizontal-container'>
-                        <div className='fixed-width center black'>{s.weight}</div> 
+                        <div className='fixed-width center royalblue'>{s.weight}</div> 
                         <span>&nbsp;kg</span>
                     </div>
                     {onDelete ? <div className="icon-box" onClick={() => onDelete(s)}><RxCross2/></div> : <></>}
