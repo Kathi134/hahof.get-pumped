@@ -11,6 +11,8 @@ import CircleButton from "../input/CircleButton";
 import WorkoutItemEditAdd from "./WorkoutItemEditAdd";
 import { Workout } from "../../model/Workout";
 import { useUser } from "../../context/UserContext";
+import { RxCross2 } from "react-icons/rx";
+import Dialog from "../input/Dialog";
 
 export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
     const [searchParams] = useSearchParams();
@@ -20,6 +22,8 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
     const schedule = user.schedules.find(s => s.id === id);
 
     const [isAddingWorkoutItem, setIsAddingWorkoutItem] = useState(false);
+    const [itemToDelete, setItemToDelete] = useState({})
+    const deleteDialog = useRef();
     
     const nameInput = useRef();
     const categoryInput = useRef();
@@ -32,10 +36,22 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
         // TODO: order options in + workoutitem differently
     }, []);
 
-    const handleWorkoutItemAdd = useCallback((event) => {
+    const handleWorkoutItemActivateAdd = useCallback((event) => {
         event.preventDefault();
         setIsAddingWorkoutItem(true);
     }, [setIsAddingWorkoutItem]);
+
+    const handleDeleteClick = useCallback((item) => {
+        console.log('delete clicked'+ JSON.stringify(item))
+        setItemToDelete(item);
+        deleteDialog.current.showModal();
+    }, [setItemToDelete, deleteDialog]);
+
+    const handleDialogConfirm = useCallback(() => {
+        const updatedWorkoutItems = workoutItems.filter(wi => wi.id !== itemToDelete.id);
+        save(updatedWorkoutItems)
+        setItemToDelete({});
+    }, [setItemToDelete, itemToDelete, workoutItems, save]);
 
     function save(updatedWorkoutItems) {
         setWorkoutItems(updatedWorkoutItems);
@@ -54,7 +70,7 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
 
         const updatedWorkoutItems = workoutItems.map(wi => wi.id === item.id ? item : wi);
         save(updatedWorkoutItems)
-    }, [workoutItems])
+    }, [workoutItems, idsWithDetailExpanded])
 
     function toggleDetails(id) {
         const updatedIdsWithDetailExpanded = idsWithDetailExpanded.includes(id)
@@ -81,17 +97,21 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit}) {
                 <div className="horizontal-container">
                     <h2 className="padding-right">Übungen</h2>
                     {isAddingWorkoutItem ? <></>
-                        : <CircleButton icon="add" effect={handleWorkoutItemAdd} className="top-margin" color="var(--mediumgrey)" size="1.1rem" />}
+                        : <CircleButton icon="add" effect={handleWorkoutItemActivateAdd} className="top-margin" color="var(--mediumgrey)" size="1.1rem" />}
                 </div>
-                <table role="list">{/*TODO: deletable */}
+                <table role="list">
                     <tbody>
                         {isAddingWorkoutItem ? <WorkoutItemEditAdd add onSave={handleItemAdd} onBack={() => setIsAddingWorkoutItem(false)}/> : null}
                         {workoutItems.map(wi => {return idsWithDetailExpanded.includes(wi.id) 
                             ? <WorkoutItemEditAdd key={wi.id} edit onSave={handleItemEditSave} onBack={() => toggleDetails(wi.id)} targetItem={wi}/> 
-                            : <tr key={wi.id}><td><div onClick={() => toggleDetails(wi.id)}>{wi.exercise.name}</div></td></tr>
+                            : <tr key={wi.id}><td><div className="horizontal-container between">
+                                <span className='flex-item-extend' onClick={() => toggleDetails(wi.id)}>{wi.exercise.name}</span>
+                                <span className="icon-box" onClick={() => handleDeleteClick(wi)}><RxCross2/></span>
+                              </div></td></tr>
                         })}
                     </tbody>
                 </table>
+                <Dialog ref={deleteDialog} onCancel={() => setItemToDelete({})} onConfirm={handleDialogConfirm} text={`${itemToDelete?.exercise?.name} wirklich aus diesem Plan entfernen?`}/>
             </form>
         );
     }
