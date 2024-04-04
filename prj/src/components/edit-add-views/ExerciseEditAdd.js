@@ -8,7 +8,6 @@ import { Exercise } from "../../model/Exercise";
 import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveColor";
 import '../../styles/input.css';
 import EditAddTemplate from "./EditAddTemplate";
-import Input from "../input/Input";
 
 
 export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
@@ -18,7 +17,6 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
     const nameInput = useRef();
     const categoryInput = useRef();
     const descriptionInput = useRef();
-    const [error, setError] = useState(false);
     
     const handleCategoryChange = useCallback((value) => {
         const categories = value.map(x => x.value);
@@ -26,27 +24,12 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
         setEstimatedTime(time);
     }, [setEstimatedTime]);
 
-    function validate(e) {
-        const value = e.target.value
-        const error = {
-            'name': (!value || value.length === 0)
-        }[e.target.name] ?? false;
-        if(error) {
-            e.target.classList.add('error');
-        } else {
-            e.target.classList.remove('error');
-        }
-        setError(error);
-        console.log(error)
-    }
-
     function renderFormContent() {
         // TODO: fix name required
         return (
-            <form className="vertical-container" onChange={validate}>
-                <Input type='text' name='name' label='Name' ref={nameInput} defaultValue={targetItem?.name ?? ''} />
-                {/* <input type="text" name="name" ref={nameInput} required defaultValue={targetItem?.name ?? ''}/>
-                <label htmlFor="name">Name</label> */}
+            <form className="vertical-container">
+                <input type="text" name="name" ref={nameInput} required defaultValue={targetItem?.name ?? ''}/>
+                <label htmlFor="name">Name</label>
 
                 <Select 
                     onChange={handleCategoryChange} name="categories" isMulti styles={multiRemoveStyle} theme={selectTheme} ref={categoryInput}
@@ -65,8 +48,6 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
     }
 
     const saveNew = useCallback(() => {
-        console.log(error);
-
         const name = nameInput.current.value;
         const categories = categoryInput.current.getValue().map(x => x.value);
         const description = descriptionInput.current.value;
@@ -77,8 +58,6 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
     }, [nameInput, categoryInput, descriptionInput, estimatedTime, user, setUser]);
 
     const saveEdit = useCallback(() => {
-        if(error) return;
-
         const name = nameInput.current.value;
         const categories = categoryInput.current.getValue().map(x => x.value);
         const description = descriptionInput.current.value;
