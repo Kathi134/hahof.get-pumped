@@ -63,7 +63,7 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
 
     const text = 'Übung';
 
-    return (<tr><td className='no-border vertical-container'>
+    return (<tr><td><div className='vertical-container'>
         <div className='horizontal-container bottom-margin between'>
             <MdCancel onClick={onBack} color="var(--mediumgrey)" size="1.1rem"/>
             { add ? <h3>Neue {text}</h3> : <></>}
@@ -98,5 +98,5 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
         </div>
         
         {sets.length !== 0 ? <SetList sets={sets} onDelete={handleDeleteSetClick} long/> : <></>}
-    </td></tr>);
+    </div></td></tr>);
 }

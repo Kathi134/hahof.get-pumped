@@ -56,7 +56,6 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     }, [setItemToDelete, itemToDelete, workoutItems, onSaveChanges]);
 
 
-    // TODO: style bug if many details are shown top border missing
     return (<>
         <div className="horizontal-container">
             <h2 className="padding-right">Übungen</h2>
