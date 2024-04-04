@@ -32,7 +32,7 @@ export default function ScheduleDetail() {
         console.log(updatedSchedules);
         const updatedUser = { ...user, schedules: updatedSchedules };
         setUser(updatedUser);
-    })
+    }, [schedule, user, setUser]);
 
     return(<> 
         {!isEditing

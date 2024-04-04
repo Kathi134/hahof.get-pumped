@@ -6,7 +6,7 @@ class Schedule {
         this.id = nanoid()
         this.name = name;
         this.intervalDays = intervalDays;
-        this.beginningDay = beginningDay==-1 ? undefined : beginningDay;
+        this.beginningDay = Number(beginningDay)===-1 ? undefined : Number(beginningDay);
         this.workouts = workouts ?? [];
     }
 }

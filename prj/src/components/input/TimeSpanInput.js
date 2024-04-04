@@ -28,11 +28,11 @@ export default function TimeSpanInput({time, setParentTime, disabled}) {
     return (<>
         <span className="horizontal-container between">
             <span className="half">
-                <input disabled={disabled} type="number" step="1" name="minutes" value={minutes} onChange={onMinutesChange}/> 
+                <input disabled={disabled} type="number" step="1" min='0' name="minutes" value={minutes} onChange={onMinutesChange}/> 
                 <label htmlFor="minutes">min.</label>
             </span>
             <span className="half">
-                <input disabled={disabled} type="number" step="5" name="seconds" value={seconds} onChange={onSecondsChange}/> 
+                <input disabled={disabled} type="number" step="5" min='0' max='59' name="seconds" value={seconds} onChange={onSecondsChange}/> 
                 <label htmlFor="seconds">sec.</label>
             </span>
         </span>
