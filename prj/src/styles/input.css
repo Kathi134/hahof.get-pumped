@@ -20,7 +20,6 @@ input, textarea {
 }
 
 input.error, textarea.error {
-    margin: 0;
     border: 1px solid var(--orange);
 }
 
