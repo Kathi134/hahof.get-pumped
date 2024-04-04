@@ -1,9 +1,7 @@
 import { MdCancel, MdCheckCircle } from "react-icons/md";
 import { forwardRef, useCallback } from "react";
 
-export default forwardRef(function Dialog(props, ref) {
-    const {onCancel, onConfirm, text} = props
-
+export default forwardRef(function Dialog({onCancel, onConfirm, text}, ref) {
     const handleDialogConfirm = useCallback(() => {
         onConfirm();
         ref.current.close();
