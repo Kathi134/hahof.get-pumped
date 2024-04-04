@@ -18,7 +18,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
     const categoryInput = useRef();
     const descriptionInput = useRef();
     
-    
+
     const handleCategoryChange = useCallback((value) => {
         const categories = value.map(x => x.value);
         const time = Category.getTimeExpenditure(150, categories);
@@ -63,7 +63,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
         >
             <form className="vertical-container">
                 <input type="text" name="name" ref={nameInput} required defaultValue={targetItem?.name ?? ''}/>
-                <label htmlFor="name">Name</label> {/* TODO: fix required */}
+                <label htmlFor="name">Name</label>
 
                 {/*TODO: on edit are already selected options in the options array again -> we should use .filter() */}
                 <Select 

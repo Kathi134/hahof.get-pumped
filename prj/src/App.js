@@ -37,5 +37,7 @@ export default App;
 // TODO: move model changes (create, read, update, delete) to models -> return the updated user Entity -> setUser() in each component (or maybe even global with a hook?)
 // functions might eb serializable with this.foo = () => {bar}
 
-// TODO: what is a dependency for useCallback? useRef? useState? useUser? only on calls of the function so why useUser?
 // TODO: refactor useCallback: wenn nur state Änderung F.24, useState immer als Dep (F.28)
+// what is a dependency for useCallback? useRef? useState? useUser? only on calls of the function so why useUser?
+
+// TODO: implement form validation on required fields

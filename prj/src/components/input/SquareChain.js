@@ -55,5 +55,3 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteCon
 };
 
 export default SquareChain;
-
-// TODO: add x at end of row

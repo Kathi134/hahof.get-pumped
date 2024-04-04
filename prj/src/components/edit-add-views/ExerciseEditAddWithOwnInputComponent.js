@@ -31,7 +31,6 @@ export default function ExerciseEditAddWithOwnInputComponent({add, edit, targetI
     }
 
     function renderFormContent() {
-        // TODO: fix name required
         return (
             <form className="vertical-container">
                 <Input type='text' name='name' label='Name' 
