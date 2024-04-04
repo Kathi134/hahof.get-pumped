@@ -73,7 +73,7 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
             onBack={edit ? clearEdit : undefined}
         > 
             <form className="vertical-container">
-                <h2 className="first">Details</h2> {/* TODO: maybe ausblendbar mit v */}
+                <h2 className="first">Details</h2>
                 
                 <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
                 <label htmlFor="name">Name</label>
