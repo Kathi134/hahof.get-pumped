@@ -3,14 +3,29 @@ import '../../styles/markable-squares.css'
 import WEEKDAYS from '../../model/Weekday';
 import CircleButton from './CircleButton';
 import { Link } from 'react-router-dom';
+import Dialog from './Dialog';
+import { RxCross2 } from 'react-icons/rx';
+import { useState, useRef, useCallback } from 'react';
 
-function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
-  
+function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteConfirm }) {
+    const [itemToDelete, setItemToDelete] = useState({})
+    const deleteDialog = useRef();
+
     function indexToText(index) {
         return Number(numberOfSquares) !== 7 
             ? index+1
             : WEEKDAYS.abbrGer[(index+(beginningDay??0))%numberOfSquares]
     }
+    
+    const handleDeleteClick = useCallback((item) => {
+        setItemToDelete(item);
+        deleteDialog.current.showModal();
+    }, [setItemToDelete, deleteDialog]);
+
+    const handleDialogConfirm = useCallback(() => {
+        onDeleteConfirm(itemToDelete);
+        setItemToDelete({});
+    }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
 
     const indices = Array.from({ length: numberOfSquares }, (_, index) => index);
     return (<>
@@ -24,7 +39,10 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
             <td className="label-container">
                 <div className={`label ${objectAtIndex[i] ? 'marked' : ''}`}>
                     {objectAtIndex[i] 
-                        ? <Link className='flex-item-extend' to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
+                        ? <>
+                            <Link className='flex-item-extend' to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
+                            <span className="icon-box padding-right" onClick={() => handleDeleteClick(objectAtIndex[i])}><RxCross2/></span>
+                          </>
                         : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" 
                             to={{pathname: './create', search: `?day=${(i + (beginningDay ?? 0)) % numberOfSquares}`}}/>
                     }
@@ -32,6 +50,7 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay }) {
             </td>
         </tr>)}
         </tbody></table>
+        <Dialog ref={deleteDialog} onCancel={() => setItemToDelete({})} onConfirm={handleDialogConfirm} text={`${itemToDelete?.name} wirklich löschen?`}/>
     </>);
 };
 
