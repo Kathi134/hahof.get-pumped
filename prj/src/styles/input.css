@@ -19,6 +19,11 @@ input, textarea {
     caret-color : var(--darkgrey);
 }
 
+input.error, textarea.error {
+    margin: 0;
+    border: 1px solid var(--orange);
+}
+
 input:focus-visible, textarea:focus-visible {
     margin: 0;
     border: 2px solid var(--royalblue);

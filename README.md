@@ -4,4 +4,4 @@
 - icons from [React-Icons](https://react-icons.github.io/react-icons/search)
 
 ## modules
-- 
+- `npm install`

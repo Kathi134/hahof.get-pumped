@@ -23,7 +23,7 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
         event.preventDefault();
         const exerciseSelection = newExerciseInput.current.getValue()[0]?.value;
 
-        // TODO: check if there is a more idiomatic way to validate required fields/unmark them if dirty
+        // TODO: required check if there is a more idiomatic way to validate required fields/unmark them if dirty
         if(!exerciseSelection) {
             // TODO: error feedback that exercise is required
             console.error('no exerciseSelection')

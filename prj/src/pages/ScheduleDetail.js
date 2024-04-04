@@ -9,7 +9,6 @@ import WEEKDAYS from '../model/Weekday'
 import PropertyDisplay from "../components/PropertyDisplay";
 
 // TODO: check if all savings write to user
-// TODO: fix delete confirm
 export default function ScheduleDetail() {
     const {id} = useParams();
     const {user, setUser} = useUser();
@@ -21,7 +20,6 @@ export default function ScheduleDetail() {
     schedule.workouts.forEach(w => workoutAtDay[w.pointOfTimeInInterval] = w);
 
     const deleteWorkout = useCallback((item) => {
-        console.log(item)
         const updatedWorkouts = schedule.workouts.filter(w => w.id !== item.id);
         const updatedSchedules = user.schedules.map(s => {
             if(s.id === schedule.id) { 
@@ -29,7 +27,6 @@ export default function ScheduleDetail() {
             }
             return s;
         })
-        console.log(updatedSchedules);
         const updatedUser = { ...user, schedules: updatedSchedules };
         setUser(updatedUser);
     }, [schedule, user, setUser]);
