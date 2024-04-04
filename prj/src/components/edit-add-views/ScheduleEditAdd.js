@@ -23,17 +23,47 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     const intervalInput = useRef();
     const beginningDayInput = useRef();
     
+    
     const handleWeekdayChange = useCallback((value) => {
         setWeekday(value);
     }, [setWeekday]);
 
-    function renderFormContent() {
-        // TODO: fix name required
-        // TODO: erzeuge eine kachel-schlange für die amplitude - pro kästchen soll eins der angelegten workouts ausgewählt werden können (jeder nur einmal)
-        const options = WEEKDAYS.fullGer.map((w, i) => ({value: i, label: w}))
-        const selectedOption = {value: weekday, label: WEEKDAYS.fullGer[weekday]}
 
-        return (
+    const getValues = useCallback(() => {
+        const name = nameInput.current.value;
+        const intervalDays = intervalInput.current.value;
+        const beginningDay = beginningDayInput.current.getValue()[0]?.value;
+        return {name, intervalDays, beginningDay};
+    }, [nameInput, intervalInput, beginningDayInput]);
+
+    const saveNew = useCallback(() => {
+        const {name, intervalDays, beginningDay} = getValues();
+        const newSchedule = new Schedule(name, intervalDays, [], beginningDay);
+        const updatedUser = { ...user, schedules: [...user.schedules, newSchedule] };
+        setUser(updatedUser);
+    }, [getValues, setUser, user]);
+
+    const saveEdit = useCallback(() => {
+        const {name, intervalDays, beginningDay} = getValues();
+        const updatedSchedules = user.schedules.map(s => s.id === targetItem.id
+            ? {...s, name, intervalDays, beginningDay}
+            : s);
+        const updatedUser = { ...user, schedules: updatedSchedules };
+        setUser(updatedUser);
+        clearEdit();
+    }, [getValues, user, targetItem, setUser, clearEdit]);
+
+
+    const options = WEEKDAYS.fullGer.map((w, i) => ({value: i, label: w}))
+    const selectedOption = {value: weekday, label: WEEKDAYS.fullGer[weekday]}
+    
+    return(<>
+        <EditAddTemplate 
+            title={add ? "Neuer Trainingsplan" : edit ? "Trainingsplan bearbeiten" : ''} 
+            onSave={add ? saveNew : edit ? saveEdit : () => {}}
+            parent={add ? '..' : undefined} 
+            onBack={edit ? clearEdit : undefined}
+        >
             <form className="vertical-container">
                 <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
                 <label htmlFor="name">Name</label>
@@ -47,46 +77,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
                     options={options} defaultValue={selectedOption} />
                 <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>
             </form>
-        );
-    }
-
-    // TODO: idea: generalize it using an array of functions that explain how to retrieve all relevant values
-    const saveNew = useCallback(() => {
-        const name = nameInput.current.value;
-        const intervalDays = intervalInput.current.value;
-        const beginningDay = beginningDayInput.current.getValue()[0]?.value;
-        
-        const newSchedule = new Schedule(name, intervalDays, [], beginningDay);
-        const updatedUser = { ...user, schedules: [...user.schedules, newSchedule] };
-        setUser(updatedUser);
-    }, [nameInput, intervalInput, beginningDayInput, setUser, user]);
-
-    const saveEdit = useCallback(() => {
-        const name = nameInput.current.value;
-        const intervalDays = intervalInput.current.value;
-        const beginningDay = beginningDayInput.current.getValue()[0]?.value;
-        
-        const updatedSchedules = user.schedules.map(e => {
-            if(e.id === targetItem.id) { // keep e's id and workouts, but update all property values
-                return {...e, name, intervalDays, beginningDay}
-            }
-            return e;
-        })
-        const updatedUser = { ...user, schedules: updatedSchedules };
-        setUser(updatedUser);
-        clearEdit();
-    }, [nameInput, intervalInput, beginningDayInput, user, targetItem, setUser, clearEdit]);
-
-    const mainText = "Trainingsplan";
-    // TODO: move this distinction between edit and add into edit add template -> beware of Neue(r)
-    
-    return(<>
-        {add ? <EditAddTemplate title={`Neuer ${mainText}`} onSave={saveNew} parent="..">
-            {renderFormContent()}
-        </EditAddTemplate> : <></>}
-        {edit ? <EditAddTemplate title={`${mainText} bearbeiten`} onSave={saveEdit} onBack={() => clearEdit()}>
-            {renderFormContent()}
-        </EditAddTemplate> : <></>
-    }</>);
+        </EditAddTemplate>
+    </>);
 
 }
