@@ -53,8 +53,10 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
 
     const saveEdit = useCallback(() => {
         const {name, categories} = getValues();
+        const exercises = workoutItems.map(wi => wi.exercise);
+        const usedTime = workoutItems.map(wi => wi.usedTime).reduce((a,b) => a+b, 0);
         const updatedWorkouts = schedule.workouts.map(w => w.id === targetItem.id
-            ? {...w, name, day, categories, workoutItems } 
+            ? {...w, name, day, categories, workoutItems, exercises, usedTime } 
             : w);
         const updatedSchedule = { ...schedule, workouts: updatedWorkouts}
         const updatedSchedules = user.schedules.map(s => s.id === updatedSchedule.id ? updatedSchedule : s);

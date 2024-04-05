@@ -35,7 +35,8 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     const handleSaveItemEdit = useCallback((item) => {
         const updatedIdsWithDetailExpanded = idsWithDetailExpanded.filter(i => i !== item.id)
         setIdsWithDetailExpanded(updatedIdsWithDetailExpanded);
-        const { exerciseSelection, sets, usedTime } = item;
+        const { exerciseSelection, sets } = item;
+        const usedTime = Number(sets.length) * Number(exerciseSelection.estimatedTime);
         const updatedWorkoutItems = workoutItems.map(wi => wi.id === item.id 
             ? {...wi, exercise: exerciseSelection, sets, usedTime} 
             : wi);
