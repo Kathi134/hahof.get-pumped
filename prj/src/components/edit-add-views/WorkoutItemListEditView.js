@@ -12,17 +12,18 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     const deleteDialog = useRef();
 
     const toggleDetails = useCallback((id) => {
-        const updatedIdsWithDetailExpanded = idsWithDetailExpanded.includes(id)
-            ? idsWithDetailExpanded.filter(i => i !== id)
-            : [...idsWithDetailExpanded, id];
-        setIdsWithDetailExpanded(updatedIdsWithDetailExpanded);
-    }, [idsWithDetailExpanded, setIdsWithDetailExpanded]);
+        setIdsWithDetailExpanded(idsWithDetailExpanded => 
+            idsWithDetailExpanded.includes(id)
+                ? idsWithDetailExpanded.filter(i => i !== id)
+                : [...idsWithDetailExpanded, id]
+        );
+    }, []);
 
     // adding a new item
     const handleAttemptItemAdd = useCallback((event) => {
         event.preventDefault();
-        setIsAddingWorkoutItem(true);
-    }, [setIsAddingWorkoutItem]);
+        setIsAddingWorkoutItem(() => true);
+    }, []);
 
     const handleSaveItemAdd = useCallback((item) => {
         setIsAddingWorkoutItem(false);
@@ -33,28 +34,27 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
 
     // editing an item
     const handleSaveItemEdit = useCallback((item) => {
-        const updatedIdsWithDetailExpanded = idsWithDetailExpanded.filter(i => i !== item.id)
-        setIdsWithDetailExpanded(updatedIdsWithDetailExpanded);
+        setIdsWithDetailExpanded(idsWithDetailExpanded => idsWithDetailExpanded.filter(i => i !== item.id));
         const { exerciseSelection, sets } = item;
         const usedTime = Number(sets.length) * Number(exerciseSelection.estimatedTime);
         const updatedWorkoutItems = workoutItems.map(wi => wi.id === item.id 
             ? {...wi, exercise: exerciseSelection, sets, usedTime} 
             : wi);
         onSaveChanges(updatedWorkoutItems)
-    }, [workoutItems, idsWithDetailExpanded, onSaveChanges])
+    }, [workoutItems, onSaveChanges])
 
 
     // deleting an item
     const handleDeleteAttempt = useCallback((item) => {
-        setItemToDelete(item);
+        setItemToDelete(() => item);
         deleteDialog.current.showModal();
-    }, [setItemToDelete, deleteDialog]);
+    }, [deleteDialog]);
 
     const handleDeleteConfirm = useCallback(() => {
         const updatedWorkoutItems = workoutItems.filter(wi => wi.id !== itemToDelete.id);
         onSaveChanges(updatedWorkoutItems)
-        setItemToDelete({});
-    }, [setItemToDelete, itemToDelete, workoutItems, onSaveChanges]);
+        setItemToDelete(() => {});
+    }, [itemToDelete, workoutItems, onSaveChanges]);
 
 
     return (<>
