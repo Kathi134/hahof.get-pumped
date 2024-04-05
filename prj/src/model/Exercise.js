@@ -7,8 +7,27 @@ class Exercise {
         this.name = name;
         this.categories = categories ?? [];
         this.estimatedTime = estimatedTime !== 0 ? estimatedTime   
-            : Category.getTimeExpenditure(150, this.categories);this.description = description ?? "";
+            : Category.getTimeExpenditure(150, this.categories);
+        this.description = description ?? "";
         // TODO: this.usesWeight -> for Crunches/Stretching
+    }
+
+    static add(user, item) {
+        const updatedExercises = [...user.exercises, item]
+        const updatedUser = {...user, exercises: updatedExercises}
+        return updatedUser
+    }
+
+    static update(user, id, properties) {
+        const updatedExercises = user.exercises.map(e => e.id === id ? {...e, ...properties} : e);
+        const updatedUser = { ...user, exercises: updatedExercises };
+        return updatedUser
+    }
+
+    static destroy(user, item) {
+        const updatedExercises = user.exercises.filter(e => e.id !== item.id)
+        const updatedUser = {...user, exercises: updatedExercises}
+        return updatedUser
     }
 }
 

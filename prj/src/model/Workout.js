@@ -9,8 +9,34 @@ class Workout {
         this.pointOfTimeInInterval = pointOfTimeInInterval;
         this.categories = categories ?? [];
         this.workoutItems = workoutItems ?? [];
-        this.exercises = this.workoutItems.map(wi => wi.exercise)
-        this.usedTime = this.workoutItems.map(wi => wi.usedTime).reduce((a,b) => a+b, 0)
+        this.usedTime = Workout.calculateUsedTime(this.workoutItems);
+    }
+
+    static calculateUsedTime(workoutItems) {
+        return workoutItems.map(wi => wi.usedTime).reduce((a,b) => a+b, 0);
+    }
+
+    // add for a specific schedule -> we have to update the schedule
+    static add(schedule, item) {
+        const updatedWorkouts = [...schedule.workouts, item]
+        const updatedSchedule = {...schedule, workouts: updatedWorkouts}
+        return updatedSchedule
+    }
+
+    static update(schedule, id, properties) {
+        if(properties.workoutItems) {
+            const usedTime = Workout.calculateUsedTime(properties.workoutItems);
+            properties = {...properties, usedTime};
+        } 
+        const updatedWorkouts = schedule.workouts.map(wi => wi.id === id ? {...wi, ...properties} : wi);
+        const updatedSchedule = {...schedule, workouts: updatedWorkouts}
+        return updatedSchedule;
+    }
+
+    static destroy(user, item) {
+        const updatedSchedules = user.schedules.filter(s => s.id !== item.id)
+        const updatedUser = {...user, schedules: updatedSchedules}
+        return updatedUser
     }
 }
 

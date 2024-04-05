@@ -10,6 +10,7 @@ import { convertToSelectOption } from "../../extentions";
 import { Workout } from "../../model/Workout";
 import { useUser } from "../../context/UserContext";
 import WorkoutItemListEditView from "./WorkoutItemListEditView";
+import { Schedule } from "../../model/Schedule";
 
 export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSchedule}) {
     const [searchParams] = useSearchParams();
@@ -22,6 +23,7 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
     const categoryInput = useRef();
     const [estimatedTime, setEstimatedTime] = useState(targetItem?.usedTime ?? 0);
     const [workoutItems, setWorkoutItems] = useState(targetItem?.workoutItems ?? []);
+    //  TODO: maybe instead of creating states for all properties create an empty workout?
 
     
     const handleCategoryChange = useCallback((value) => {
@@ -43,28 +45,16 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
     const saveNew = useCallback(() => {
         const {name, categories} = getValues();
         const newWorkout = new Workout(name, day, categories, workoutItems);
-        
-        const updatedSchedule = { ...schedule, workouts: [...schedule.workouts, newWorkout]}
-        const updatedSchedules = user.schedules.map(s => s.id === updatedSchedule.id ? updatedSchedule : s);
-
-        const updatedUser = { ...user, schedules: updatedSchedules };
-        setUser(updatedUser);
-    }, [getValues, day, workoutItems, schedule, user, setUser]);
+        const updatedSchedule = Workout.add(schedule, newWorkout);
+        setUser(user => Schedule.update(user, schedule.id, updatedSchedule))
+    }, [getValues, day, workoutItems, schedule, setUser]);
 
     const saveEdit = useCallback(() => {
         const {name, categories} = getValues();
-        const exercises = workoutItems.map(wi => wi.exercise);
-        const usedTime = workoutItems.map(wi => wi.usedTime).reduce((a,b) => a+b, 0);
-        const updatedWorkouts = schedule.workouts.map(w => w.id === targetItem.id
-            ? {...w, name, day, categories, workoutItems, exercises, usedTime } 
-            : w);
-        const updatedSchedule = { ...schedule, workouts: updatedWorkouts}
-        const updatedSchedules = user.schedules.map(s => s.id === updatedSchedule.id ? updatedSchedule : s);
-
-        const updatedUser = { ...user, schedules: updatedSchedules };
-        setUser(updatedUser);
+        const updatedSchedule = Workout.update(schedule, targetItem.id, {name, day, categories, workoutItems})
+        setUser(user => Schedule.update(user, schedule.id, updatedSchedule))
         clearEdit();
-    }, [getValues, day, workoutItems, schedule, user, setUser, targetItem, clearEdit])
+    }, [getValues, day, workoutItems, schedule, setUser, targetItem, clearEdit])
 
 
     return(<>

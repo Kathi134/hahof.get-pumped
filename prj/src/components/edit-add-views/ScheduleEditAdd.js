@@ -10,23 +10,18 @@ import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveCol
 
 // TODO: check if there are possibilities to optimize this using inheritance
 // eg: abstract EditAddTemplate
-// requires: renderFormContent(), saveNew() and saveEdit()
+// requires: getValues(), saveNew() and saveEdit()
 
 // TODO: check further if there are possibilities to make this generic
 // eg: EditAddTemplate<Schedule extends EditAddable>
 
 export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
-    const {user, setUser} = useUser();
+    const { setUser } = useUser();
     const [weekday, setWeekday] = useState(targetItem?.beginningDay ?? 0);
 
     const nameInput = useRef();
     const intervalInput = useRef();
     const beginningDayInput = useRef();
-    
-    
-    const handleWeekdayChange = useCallback((value) => {
-        setWeekday(value);
-    }, [setWeekday]);
 
 
     const getValues = useCallback(() => {
@@ -39,19 +34,14 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     const saveNew = useCallback(() => {
         const {name, intervalDays, beginningDay} = getValues();
         const newSchedule = new Schedule(name, intervalDays, [], beginningDay);
-        const updatedUser = { ...user, schedules: [...user.schedules, newSchedule] };
-        setUser(updatedUser);
-    }, [getValues, setUser, user]);
+        setUser(user => Schedule.add(user, newSchedule));
+    }, [getValues, setUser]);
 
     const saveEdit = useCallback(() => {
         const {name, intervalDays, beginningDay} = getValues();
-        const updatedSchedules = user.schedules.map(s => s.id === targetItem.id
-            ? {...s, name, intervalDays, beginningDay}
-            : s);
-        const updatedUser = { ...user, schedules: updatedSchedules };
-        setUser(updatedUser);
+        setUser(user => Schedule.update(user, targetItem.id, {name, intervalDays, beginningDay}))
         clearEdit();
-    }, [getValues, user, targetItem, setUser, clearEdit]);
+    }, [getValues, targetItem, setUser, clearEdit]);
 
 
     const options = WEEKDAYS.fullGer.map((w, i) => ({value: i, label: w}))
@@ -72,7 +62,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
                 <label htmlFor="interval">Trainingsintervall</label>
 
                 <Select 
-                    onChange={handleWeekdayChange} name="beginningDay" ref={beginningDayInput}
+                    onChange={(value) => setWeekday(value)} name="beginningDay" ref={beginningDayInput}
                     styles={multiRemoveStyle} theme={selectTheme} isClearable 
                     options={options} defaultValue={selectedOption} />
                 <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>

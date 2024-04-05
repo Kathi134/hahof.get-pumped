@@ -4,6 +4,7 @@ import CircleButton from "../input/CircleButton";
 import WorkoutItemEditAdd from "./WorkoutItemEditAdd";
 import { RxCross2 } from "react-icons/rx";
 import Dialog from "../input/Dialog";
+import { WorkoutItem } from "../../model/WorkoutItem";
 
 export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     const [idsWithDetailExpanded, setIdsWithDetailExpanded] = useState([]);
@@ -36,7 +37,7 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     const handleSaveItemEdit = useCallback((item) => {
         setIdsWithDetailExpanded(idsWithDetailExpanded => idsWithDetailExpanded.filter(i => i !== item.id));
         const { exerciseSelection, sets } = item;
-        const usedTime = Number(sets.length) * Number(exerciseSelection.estimatedTime);
+        const usedTime = WorkoutItem.calculateUsedTime(sets, exerciseSelection)
         const updatedWorkoutItems = workoutItems.map(wi => wi.id === item.id 
             ? {...wi, exercise: exerciseSelection, sets, usedTime} 
             : wi);

@@ -10,8 +10,8 @@ class User {
         this.activeSchedule = undefined;
     }
 
-    addExercise(exercise) {
-        this.exercises = [...this.exercises, exercise]
+    static update(user, properties) {
+        return {...user, ...properties};
     }
 }
 

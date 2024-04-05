@@ -7,7 +7,33 @@ class WorkoutItem {
         this.id = nanoid();
         this.exercise = exercise;
         this.sets = sets;
-        this.usedTime = Number(sets.length) * Number(exercise.estimatedTime);
+        this.usedTime = WorkoutItem.calculateUsedTime(sets, exercise);
+    }
+
+    static calculateUsedTime(sets, exercise) {
+        return Number(sets.length) * Number(exercise.estimatedTime);
+    }
+
+    static add() {
+
+    }
+
+    static update(workout, id, properties) {
+        const updatedWorkoutItems = workout.workoutItems.map(wi => {   
+            if(wi.id === id) {
+                if(properties.sets || properties.exercise) {
+                    properties.usedTime = WorkoutItem.calculateUsedTime(properties.sets ?? wi.sets,  properties.exercise ?? wi.exercise);
+                }
+                return {...wi, ...properties};
+            }
+            return wi;
+        });
+        const updatedWorkout = {...workout, workoutItems: updatedWorkoutItems};
+        return updatedWorkout;
+    }
+
+    static destroy() {
+
     }
 }
 

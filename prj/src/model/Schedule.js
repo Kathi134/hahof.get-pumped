@@ -6,8 +6,26 @@ class Schedule {
         this.id = nanoid()
         this.name = name;
         this.intervalDays = intervalDays;
-        this.beginningDay = Number(beginningDay)===-1 ? undefined : Number(beginningDay);
+        this.beginningDay = isNaN(Number(beginningDay)) ? undefined : Number(beginningDay);
         this.workouts = workouts ?? [];
+    }
+
+    static add(user, item) {
+        const updatedSchedules = [...user.schedules, item]
+        const updatedUser = {...user, schedules: updatedSchedules}
+        return updatedUser
+    }
+
+    static update(user, id, properties) {
+        const updatedSchedules = user.schedules.map(s => s.id === id ? {...s, ...properties} : s);
+        const updatedUser = { ...user, schedules: updatedSchedules };
+        return updatedUser
+    }
+
+    static destroy(user, item) {
+        const updatedSchedules = user.schedules.filter(s => s.id !== item.id)
+        const updatedUser = {...user, schedules: updatedSchedules}
+        return updatedUser
     }
 }
 

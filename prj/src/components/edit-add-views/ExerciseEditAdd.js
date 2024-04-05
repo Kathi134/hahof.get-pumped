@@ -11,7 +11,7 @@ import EditAddTemplate from "./EditAddTemplate";
 
 
 export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
-    const {user, setUser} = useUser();
+    const {setUser} = useUser();
 
     const [estimatedTime, setEstimatedTime] = useState(targetItem?.estimatedTime ?? 150);
     const nameInput = useRef();
@@ -36,19 +36,14 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
     const saveNew = useCallback(() => {
         const {name, categories,  description} = getValues();
         const newExercise = new Exercise(name, categories, estimatedTime, description)
-        const updatedUser = { ...user, exercises: [...user.exercises, newExercise] };
-        setUser(updatedUser);
-    }, [getValues, estimatedTime, user, setUser]);
+        setUser(user => Exercise.add(user, newExercise));
+    }, [getValues, estimatedTime, setUser]);
 
     const saveEdit = useCallback(() => {
         const {name, categories,  description} = getValues();
-        const updatedExercises = user.exercises.map(e => e.id === targetItem.id
-            ? {...e, name, categories, estimatedTime, description}
-            : e);
-        const updatedUser = { ...user, exercises: updatedExercises };
-        setUser(updatedUser);
+        setUser(user => Exercise.update(user, targetItem.id, {name, categories, estimatedTime, description}))
         clearEdit();
-    }, [getValues, estimatedTime, user, setUser, clearEdit, targetItem]);
+    }, [getValues, targetItem, estimatedTime, setUser, clearEdit]);
 
 
     const options = CATEGORY_DUMP.map(convertToSelectOption)
