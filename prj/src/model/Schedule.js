@@ -1,9 +1,9 @@
-import { nanoid } from 'nanoid'
+import {v4 as uuidv4} from 'uuid';
 import { WORKOUT_DUMP } from './Workout';
 
 class Schedule {
     constructor(name, intervalDays, workouts, beginningDay) {
-        this.id = nanoid()
+        this.id = uuidv4();
         this.name = name;
         this.intervalDays = intervalDays;
         this.beginningDay = isNaN(Number(beginningDay)) ? undefined : Number(beginningDay);

@@ -1,9 +1,10 @@
-import { nanoid } from 'nanoid';
+
 import { Category, findCategory } from './Category';
+import {v4 as uuidv4} from 'uuid';
 
 class Exercise {
     constructor(name, categories, estimatedTime, description) {
-        this.id = nanoid();
+        this.id = uuidv4();
         this.name = name;
         this.categories = categories ?? [];
         this.estimatedTime = estimatedTime !== 0 ? estimatedTime   
