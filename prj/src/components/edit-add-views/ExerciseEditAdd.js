@@ -66,7 +66,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
                     options={options} defaultValue={selectedOption} />
                 <label htmlFor="categories" >Kategorien</label>
 
-                <TimeSpanInput time={estimatedTime} setParentTime={setEstimatedTime}/>
+                <TimeSpanInput defaultValue={estimatedTime} onChange={setEstimatedTime}/>
                 <label htmlFor="estimatedTime">Zeitaufwand/Satz (inkl. Erholung)</label>
 
                 <div className="vertical-container">
