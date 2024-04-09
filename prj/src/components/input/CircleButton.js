@@ -14,7 +14,7 @@ function CircleButtonIcon({icon, color, size}) {
     return OPTION_ICONS[icon];
 }
 
-export function SubmitCircleButton({icon, color, size, className, useIconBox}) {
+export function SubmitCircleButton({icon, color, size, className, useIconBox = true}) {
     useIconBox = useIconBox ?? true;
     const classList = `circle-btn-container ${className} ${useIconBox ? 'icon-box' : ''}`
     return (
@@ -24,7 +24,7 @@ export function SubmitCircleButton({icon, color, size, className, useIconBox}) {
     );
 }
 
-export function LinkCircleButton({icon, color, size, className, useIconBox, to}) {
+export function LinkCircleButton({icon, color, size, className, useIconBox = true, to}) {
     useIconBox = useIconBox ?? true;
     const classList = `${className} ${useIconBox ? 'icon-box' : ''}`
     return (
@@ -34,8 +34,7 @@ export function LinkCircleButton({icon, color, size, className, useIconBox, to})
     );
 }
 
-export function SimpleCircleButton({icon, color, size, className, useIconBox, onClick}) {
-    useIconBox = useIconBox ?? true;
+export function SimpleCircleButton({icon, color, size, className, useIconBox = true, onClick}) {
     const classList = `circle-btn-container ${className} ${useIconBox ? 'icon-box' : ''}`
     return (
         <button className={classList} onClick={onClick}>
