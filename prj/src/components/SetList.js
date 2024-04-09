@@ -17,6 +17,7 @@ export default function SetList({sets, onDelete, long}) {
                     {onDelete ? <div className="icon-box" onClick={() => onDelete(s)}><RxCross2/></div> : <></>}
                 </div>
             )}
+            {sets.length === 0 ? <div>Keine Sätze.</div> : ''}
         </div>
         {long ? <label className='no-bottom-padding'>Sätze</label> : <></>}
     </>);

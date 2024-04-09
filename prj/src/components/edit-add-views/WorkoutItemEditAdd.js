@@ -23,24 +23,11 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
         event.preventDefault();
         const exerciseSelection = newExerciseInput.current.getValue()[0]?.value;
 
-        // TODO: required check if there is a more idiomatic way to validate required fields/unmark them if dirty
-        if(!exerciseSelection) {
-            // TODO: error feedback that exercise is required
-            console.error('no exerciseSelection')
-            return;
-        }
-        if(sets.length === 0) {
-            // TODO: error feedback that at least one set is required
-            console.error('no sets')
-            return;
-        }
-
         const item = 
             add ? new WorkoutItem(exerciseSelection, sets)
             : edit ? {...targetItem, exerciseSelection, sets}
             : {}
         onSave(item);
-
     }, [newExerciseInput, sets, add, edit, targetItem, onSave]);
 
 

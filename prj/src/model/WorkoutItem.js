@@ -6,7 +6,7 @@ class WorkoutItem {
     constructor(exercise, sets) {
         this.id = uuidv4();
         this.exercise = exercise;
-        this.sets = sets;
+        this.sets = sets ?? [];
         this.usedTime = WorkoutItem.calculateUsedTime(sets, exercise);
     }
 
