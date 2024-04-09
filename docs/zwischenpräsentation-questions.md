@@ -6,7 +6,7 @@
     - was aber dann wenn ich in der Komponente den user abbilden will? dann trd static User.getUser() und darin localstorage?
     - aktueller ansatz so bisschen rest api als static methoden - ist das okay?
 - Idee refactoring:
-    ```
+    ```java
     // model classes:
     class Exercise {
         static exercises = localStorage.get(exercises)
@@ -25,12 +25,6 @@
         // alternativ das alles aus der klasse rausmoven in einfache funktionen statt statics
     }
     ```
-## Input Validation
-- einige felder sollen required sein, automat. browser unterstützung der validation 
-- problem: save button zwar möglich als Teil des Forms, aber:
-    - on succesful form validation redirect to parent 
-    - on error in form validation do not redirect
-    - wie kriegt man das ergebnis der browser form validation?
 ## EditItem Handling
 - konkret bei WorkoutItem
 - wenn neues erzeugt wird, leiber alle inputs einzeln mit useRef einsammeln und erst auf save createn und storen
@@ -39,3 +33,7 @@
 - teilweise durch usage von reacticons bisschen unschön, weil im komponenten code "inline" styling mäßig gemacht wird statt dynamische css klassen
 - zb CircleButton
 - in IconSelector mit IconContextProvider erwartet sogar ein inline style object afaik?
+## generische komponenten
+- einige verschiedene Komponenten mit ähnlicher Struktur und Funktionalität -> weiter generalisieren?
+    - Bsp. Workout/Schedule/ExerciseDetail (Oben im Header Edit, unten details)
+    - Schedules/Exercises
