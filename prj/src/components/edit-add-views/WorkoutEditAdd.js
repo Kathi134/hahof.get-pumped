@@ -64,7 +64,7 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
             parent={add ? '..' : undefined} 
             onBack={edit ? clearEdit : undefined}
         > 
-            <form className="vertical-container">
+            <div className="vertical-container">
                 <h2 className="first">Details</h2>
                 
                 <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
@@ -75,11 +75,11 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
                     options={CATEGORY_DUMP.map(convertToSelectOption)} defaultValue={targetItem?.categories?.map(convertToSelectOption) ?? []} />
                 <label htmlFor="categories" >Kategorien</label>
 
-                <TimeSpanInput disabled time={estimatedTime}/>
+                <TimeSpanInput disabled defaultValue={estimatedTime}/>
                 <label htmlFor="beginningDay">Geschätzter Zeitaufwand</label>
 
                 <WorkoutItemListEditView workoutItems={workoutItems} onSaveChanges={saveChangesInMask} />
-            </form>
+            </div>
         </EditAddTemplate> 
     </>);
 

@@ -51,10 +51,10 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
         <EditAddTemplate 
             title={add ? "Neuer Trainingsplan" : edit ? "Trainingsplan bearbeiten" : ''} 
             onSave={add ? saveNew : edit ? saveEdit : () => {}}
-            parent={add ? '..' : undefined} 
+            parent={add ? '..' : '.'} 
             onBack={edit ? clearEdit : undefined}
         >
-            <form className="vertical-container">
+            <div className="vertical-container">
                 <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
                 <label htmlFor="name">Name</label>
 
@@ -66,7 +66,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
                     styles={multiRemoveStyle} theme={selectTheme} isClearable 
                     options={options} defaultValue={selectedOption} />
                 <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>
-            </form>
+            </div>
         </EditAddTemplate>
     </>);
 

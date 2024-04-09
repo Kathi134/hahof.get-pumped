@@ -30,26 +30,6 @@ export default function ExerciseEditAddWithOwnInputComponent({add, edit, targetI
         setError(updatedError);
     }
 
-    function renderFormContent() {
-        return (
-            <form className="vertical-container">
-                <Input type='text' name='name' label='Name' 
-                    ref={nameInput} defaultValue={targetItem?.name ?? ''} required onValidation={storeValidation} />
-
-                <Input type='select' name="categories" label='Kategorien' 
-                    ref={categoryInput} isMulti onChange={handleCategoryChange}
-                    options={CATEGORY_DUMP.map(convertToSelectOption)} 
-                    defaultValue={targetItem?.categories?.map(convertToSelectOption) ?? []} />
-
-                <Input type='timespan' name='time' label='Zeitaufwand/Satz (inkl. Erholung)' 
-                    time={estimatedTime} setTime={setEstimatedTime} />
-
-                <Input type='textarea' name='description' label='Beschreibung' 
-                    ref={descriptionInput} defaultValue={targetItem?.description ?? ''} />
-            </form>
-        );
-    }
-
     const validate = useCallback(() => {
         console.log(error)
         if(error.some(e => e.error)) {
@@ -96,11 +76,26 @@ export default function ExerciseEditAddWithOwnInputComponent({add, edit, targetI
 
     const exerciseTitle = "Übung";
     return(<>
-        {add ? <EditAddTemplate title={`Neue ${exerciseTitle}`} onSave={saveNew} parent="..">
-            {renderFormContent()}
-        </EditAddTemplate> : <></>}
-        {edit ? <EditAddTemplate title={`${exerciseTitle} bearbeiten`} onSave={saveEdit} onBack={() => clearEdit()}>
-            {renderFormContent()}
-        </EditAddTemplate> : <></>
-    }</>);
+         <EditAddTemplate 
+            title={add ? "Neue Übung" : edit ? "Übung bearbeiten" : ''} 
+            onSave={add ? saveNew : edit ? saveEdit : () => {}}
+            onBack={edit ? clearEdit : undefined}
+        >
+            <div className="vertical-container">
+                <Input type='text' name='name' label='Name' 
+                    ref={nameInput} defaultValue={targetItem?.name ?? ''} required onValidation={storeValidation} />
+
+                <Input type='select' name="categories" label='Kategorien' 
+                    ref={categoryInput} isMulti onChange={handleCategoryChange}
+                    options={CATEGORY_DUMP.map(convertToSelectOption)} 
+                    defaultValue={targetItem?.categories?.map(convertToSelectOption) ?? []} />
+
+                <Input type='timespan' name='time' label='Zeitaufwand/Satz (inkl. Erholung)' 
+                    time={estimatedTime} setTime={setEstimatedTime} />
+
+                <Input type='textarea' name='description' label='Beschreibung' 
+                    ref={descriptionInput} defaultValue={targetItem?.description ?? ''} />
+            </div>
+        </EditAddTemplate>
+    </>);
 }

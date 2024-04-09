@@ -56,7 +56,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
             parent={add ? '..' : undefined} 
             onBack={edit ? clearEdit : undefined}
         >
-            <form className="vertical-container">
+            <div className="vertical-container">
                 <input type="text" name="name" ref={nameInput} required defaultValue={targetItem?.name ?? ''}/>
                 <label htmlFor="name">Name</label>
 
@@ -73,7 +73,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
                     <textarea name="description" ref={descriptionInput} defaultValue={targetItem?.description ?? ''}></textarea>
                     <label htmlFor="description">Beschreibung</label>
                 </div>
-            </form>
+            </div>
         </EditAddTemplate>
     </>);
 }
