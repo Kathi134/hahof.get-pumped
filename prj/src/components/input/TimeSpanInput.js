@@ -33,7 +33,7 @@ export default function TimeSpanInput({defaultValue, onChange, disabled}) {
                 <label htmlFor="minutes">min.</label>
             </span>
             <span className="half">
-                <input disabled={disabled} type="number" step="5" min='0' max='59' name="seconds" value={seconds} onChange={onSecondsChange}/> 
+                <input disabled={disabled} type="number" step="1" min='0' max='59' name="seconds" value={seconds} onChange={onSecondsChange}/> 
                 <label htmlFor="seconds">sec.</label>
             </span>
         </span>
