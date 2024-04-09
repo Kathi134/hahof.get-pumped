@@ -1,4 +1,4 @@
-import CircleButton from "../components/input/CircleButton";
+import { SimpleCircleButton } from "../components/input/CircleButton";
 import Back from "../components/edit-add-views/Back";
 import { useParams } from "react-router-dom";
 import { useUser } from "../context/UserContext";
@@ -36,7 +36,7 @@ export default function ScheduleDetail() {
           ? <><div className="horizontal-container between">
                 <Back />
                 <h1>{schedule.name}</h1>
-                <CircleButton icon="edit" effect={() => setIsEditing(true)}/>
+                <SimpleCircleButton icon="edit" onClick={() => setIsEditing(true)}/>
             </div>
             
             <div className="horizontal-container">

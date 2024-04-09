@@ -1,4 +1,4 @@
-import CircleButton from '../components/input/CircleButton';
+import { LinkCircleButton } from '../components/input/CircleButton';
 import { useUser } from '../context/UserContext';
 import List from '../components/List';
 import { useCallback } from 'react';
@@ -14,7 +14,7 @@ export default function Schedules() {
     return (<>
         <div className='horizontal-container between'>
             <h1>Trainingspläne</h1>
-            <CircleButton to='/schedules/create' icon="add"/>
+            <LinkCircleButton to='/schedules/create' icon="add"/>
         </div>
         <List data={user.schedules} columns={['name']} deletable onDeleteConfirm={deleteSchedule}></List>
     </>);

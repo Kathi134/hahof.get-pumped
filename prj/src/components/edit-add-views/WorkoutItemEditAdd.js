@@ -1,7 +1,7 @@
 import '../../styles/input.css';
 import Select from 'react-select';
 import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveColor";
-import CircleButton from "../input/CircleButton";
+import { SimpleCircleButton } from "../input/CircleButton";
 import { useUser } from '../../context/UserContext';
 import { convertToSelectOption } from '../../extentions';
 import { useRef, useState } from 'react';
@@ -55,7 +55,7 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
             <MdCancel onClick={onBack} color="var(--mediumgrey)" size="1.1rem"/>
             { add ? <h3>Neue {text}</h3> : <></>}
             { edit ? <h3>{text} bearbeiten</h3> : <></>}
-            <CircleButton icon="save" effect={save} size="1.1rem"/>
+            <SimpleCircleButton icon="save" onClick={save} size="1.1rem"/>
         </div>
 
         <Select name='exercise' options={exerciseOptions} ref={newExerciseInput} required 

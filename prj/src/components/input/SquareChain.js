@@ -1,7 +1,7 @@
 
 import '../../styles/markable-squares.css'
 import WEEKDAYS from '../../model/Weekday';
-import CircleButton from './CircleButton';
+import { LinkCircleButton } from './CircleButton';
 import { Link } from 'react-router-dom';
 import Dialog from './Dialog';
 import { RxCross2 } from 'react-icons/rx';
@@ -43,7 +43,7 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteCon
                             <Link className='flex-item-extend' to={`./${objectAtIndex[i].id}`}>{objectAtIndex[i]?.name}</Link>
                             <span className="icon-box padding-right" onClick={() => handleDeleteClick(objectAtIndex[i])}><RxCross2/></span>
                           </>
-                        : <CircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" 
+                        : <LinkCircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" 
                             to={{pathname: './create', search: `?day=${(i + (beginningDay ?? 0)) % numberOfSquares}`}}/>
                     }
                 </div>

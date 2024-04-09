@@ -1,4 +1,4 @@
-import CircleButton from "../components/input/CircleButton";
+import { SimpleCircleButton } from "../components/input/CircleButton";
 import Back from "../components/edit-add-views/Back";
 import { useParams } from "react-router-dom";
 import { useUser } from "../context/UserContext";
@@ -18,7 +18,7 @@ export default function ExerciseDetail() {
           ? <><div className="horizontal-container between">
                 <Back />
                 <h1>{exercise.name}</h1>
-                <CircleButton icon="edit" effect={() => setIsEditing(true)} />
+                <SimpleCircleButton icon="edit" onClick={() => setIsEditing(true)} />
             </div>
 
             <h2 className="first">Details</h2>

@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import '../../styles/input.css';
-import CircleButton from "../input/CircleButton";
+import { SimpleCircleButton } from "../input/CircleButton";
 import WorkoutItemEditAdd from "./WorkoutItemEditAdd";
 import { RxCross2 } from "react-icons/rx";
 import Dialog from "../input/Dialog";
@@ -62,7 +62,7 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
         <div className="horizontal-container">
             <h2 className="padding-right">Übungen</h2>
             {isAddingWorkoutItem ? <></>
-                : <CircleButton icon="add" effect={handleAttemptItemAdd} className="top-margin" color="var(--mediumgrey)" size="1.1rem" />}
+                : <SimpleCircleButton icon="add" onClick={handleAttemptItemAdd} className="top-margin" color="var(--mediumgrey)" size="1.1rem" />}
         </div>
         <table role="list">
             <tbody>

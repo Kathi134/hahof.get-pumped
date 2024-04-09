@@ -2,7 +2,7 @@ import { useUser } from "../context/UserContext";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import Back from "../components/edit-add-views/Back";
-import CircleButton from "../components/input/CircleButton";
+import { SimpleCircleButton } from "../components/input/CircleButton";
 import WorkoutEditAdd from "../components/edit-add-views/WorkoutEditAdd";
 import PropertyDisplay from "../components/PropertyDisplay";
 import SetList from "../components/SetList";
@@ -28,7 +28,7 @@ export default function WorkoutDetail() {
             <div className="horizontal-container between">
                 <Back/>
                 <h1>{workout.name}</h1>
-                <CircleButton icon="edit" effect={() => setIsEditing(true)}/>
+                <SimpleCircleButton icon="edit" onClick={() => setIsEditing(true)}/>
             </div>
 
             <h2 className="first">Details</h2>
