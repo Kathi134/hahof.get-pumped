@@ -18,6 +18,6 @@ export default function Exercises() {
             <h1>Übungen</h1>
             <LinkCircleButton to='/exercises/create' icon="add"/>
         </div>
-        <List data={user.exercises} columns={['name']} deletable onDeleteConfirm={deleteExercise}></List>
+        <List data={user.exercises.sort((a, b) => a.name.localeCompare(b.name))} columns={['name']} deletable onDeleteConfirm={deleteExercise}></List>
     </>);
 }
