@@ -72,7 +72,7 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
         </div>
 
         <Select name='exercise' options={exerciseOptions} ref={newExerciseInput} required 
-            defaultValue={edit ? convertToSelectOption(targetItem?.exercise) : []}
+            defaultValue={edit ? convertToSelectOption(targetItem?.exercise) : exerciseOptions[0]}
             className="flex-item-extend" styles={multiRemoveStyle} theme={selectTheme} />    
         <label htmlFor='exercise'>Übung</label>
 
