@@ -41,4 +41,3 @@ export default App;
 // TODO: refactor useCallback: wenn nur state Änderung F.24, useState immer als Dep (F.28)
 // what is a dependency for useCallback? useRef? useState? useUser? only on calls of the function so why useUser?
 
-// TODO: implement form validation on required fields

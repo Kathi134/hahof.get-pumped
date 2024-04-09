@@ -8,7 +8,7 @@ import SquareChain from "../components/input/SquareChain";
 import WEEKDAYS from '../model/Weekday'
 import PropertyDisplay from "../components/PropertyDisplay";
 
-// TODO: check if all savings write to user
+
 export default function ScheduleDetail() {
     const {id} = useParams();
     const {user, setUser} = useUser();
