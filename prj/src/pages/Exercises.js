@@ -1,16 +1,15 @@
 import List from '../components/List';
 import { LinkCircleButton } from '../components/input/CircleButton';
 import { useCallback, useState } from 'react';
-import { read as readExercises, destroy as deleteExercise } from '../model/Exercise';
-
+import { read as readExercises, destroy as deleteExercise, EXERCISE_DUMP } from '../model/Exercise';
+import { useLocalStorage } from '../extentions';
 
 export default function Exercises() {
-    const [exercises, setExercises] = useState(readExercises())
+    const [exercises, setExercises] = useLocalStorage("exercises", EXERCISE_DUMP);
 
     const handleDelete = useCallback((value) => {
-        deleteExercise(value);
-        setExercises(readExercises()); // todo: manually set readExercises() no matter what change it is might be redundant ?
-    }, [])
+        setExercises(exercises.filter(x => x.id !== value.id)); 
+    }, [exercises, setExercises])
 
     return (<>
         <div className='horizontal-container between'>

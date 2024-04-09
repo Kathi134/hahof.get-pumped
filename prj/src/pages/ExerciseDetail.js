@@ -5,14 +5,17 @@ import { useState } from "react";
 import PropertyDisplay from "../components/PropertyDisplay";
 import ExerciseEditAdd from "../components/edit-add-views/ExerciseEditAdd";
 import { find as findExercise } from "../model/Exercise";
+import { useLocalStorage } from "../extentions";
 
 export default function ExerciseDetail() {
     const {id} = useParams();
-    const exercise = findExercise(id);
+    const [exercises] = useLocalStorage('exercises', null)
+    const exercise = exercises.find(x => x.id === id);
 
     const [isEditing, setIsEditing] = useState(false)
 
     return(<>
+    
         {!isEditing 
           ? <><div className="horizontal-container between">
                 <Back />

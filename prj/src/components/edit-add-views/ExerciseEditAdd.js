@@ -3,18 +3,25 @@ import Select from 'react-select';
 import TimeSpanInput from "../input/TimeSpanInput";
 import { convertToSelectOption } from "../../extentions";
 import { CATEGORY_DUMP, Category } from "../../model/Category";
-import { Exercise, add as addExercise, update as updatedExercise } from "../../model/Exercise";
+import { EXERCISE_DUMP, Exercise, add as addExercise, update as updatedExercise } from "../../model/Exercise";
 import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveColor";
 import '../../styles/input.css';
 import EditAddTemplate from "./EditAddTemplate";
-
+import { useLocalStorage } from "../../extentions";
+import { useEffect } from "react";
 
 export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
+    const [exercises, setExercises] = useLocalStorage("exercises", EXERCISE_DUMP);
+
     const [estimatedTime, setEstimatedTime] = useState(targetItem?.estimatedTime ?? 150);
     const nameInput = useRef();
     const categoryInput = useRef();
     const descriptionInput = useRef();
     
+    useEffect(() => {
+        if(exercises) 
+            console.log(`change to ${JSON.stringify(exercises)}`)
+    }, [exercises]);
 
     const handleCategoryChange = useCallback((value) => {
         const categories = value.map(x => x.value);
@@ -32,15 +39,23 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
 
     const saveNew = useCallback(() => {
         const {name, categories,  description} = getValues();
-        addExercise(new Exercise(name, categories, estimatedTime, description));
-    }, [getValues, estimatedTime]);
+        const newItem = new Exercise(name, categories, estimatedTime, description);
+        setExercises([...exercises, newItem]); // doesn't work because redirect is too early?
+        console.log('save')
+    }, [getValues, estimatedTime, exercises, setExercises]);
 
     const saveEdit = useCallback(() => {
         const {name, categories,  description} = getValues();
-        updatedExercise(targetItem.id, {name, categories, estimatedTime, description})
+        const changes = {name, categories, estimatedTime, description}
+        const updatedExercises = exercises.map(x => x.id === targetItem.id ? {...x, ...changes} : x);
+        setExercises(...updatedExercises)
         clearEdit();
-    }, [getValues, targetItem, estimatedTime, clearEdit]);
+    }, [getValues, targetItem, estimatedTime, clearEdit, exercises, setExercises]);
 
+    function test() {
+        setExercises([new Exercise('foo', [], 180, 'fnord')]);
+        
+    }
 
     const options = CATEGORY_DUMP.map(convertToSelectOption)
     const selectedOptions = targetItem?.categories?.map(convertToSelectOption) ?? []
@@ -53,6 +68,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
             onBack={edit ? clearEdit : undefined}
         >
             <div className="vertical-container">
+                <button onClick={test}>Test</button>
                 <input type="text" name="name" ref={nameInput} required defaultValue={targetItem?.name ?? ''}/>
                 <label htmlFor="name">Name</label>
 
