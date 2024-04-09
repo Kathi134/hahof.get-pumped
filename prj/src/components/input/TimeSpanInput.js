@@ -1,14 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 
 export default function TimeSpanInput({defaultValue, onChange, disabled}) {
-    const time = defaultValue; // TODO CHAGNE
-    const [minutes, setMinutes] = useState(Math.floor(time/60));
-    const [seconds, setSeconds] = useState(time%60);
+    const [minutes, setMinutes] = useState(Math.floor(defaultValue/60));
+    const [seconds, setSeconds] = useState(defaultValue%60);
 
     useEffect(() => {
-        setMinutes(Math.floor(time / 60));
-        setSeconds(Math.floor(time % 60));
-    }, [time]);
+        setMinutes(Math.floor(defaultValue / 60));
+        setSeconds(Math.floor(defaultValue % 60));
+    }, [defaultValue]);
     
     const updateValue = useCallback((minutes, seconds) => {
         onChange(minutes*60 + seconds);
