@@ -1,15 +1,14 @@
 import { SimpleCircleButton } from "../components/input/CircleButton";
 import Back from "../components/edit-add-views/Back";
 import { useParams } from "react-router-dom";
-import { useUser } from "../context/UserContext";
 import { useState } from "react";
 import PropertyDisplay from "../components/PropertyDisplay";
 import ExerciseEditAdd from "../components/edit-add-views/ExerciseEditAdd";
+import { find as findExercise } from "../model/Exercise";
 
 export default function ExerciseDetail() {
     const {id} = useParams();
-    const {user} = useUser();
-    const exercise = user.exercises.find(exercise => exercise.id === id);
+    const exercise = findExercise(id);
 
     const [isEditing, setIsEditing] = useState(false)
 

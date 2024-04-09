@@ -12,24 +12,39 @@ class Exercise {
         this.description = description ?? "";
         // TODO: this.usesWeight -> for Crunches/Stretching
     }
+}
 
-    static add(user, item) {
-        const updatedExercises = [...user.exercises, item]
-        const updatedUser = {...user, exercises: updatedExercises}
-        return updatedUser
+function getExercises() {
+    if(!localStorage.getItem('exercises')) {
+        persist(EXERCISE_DUMP);
     }
+    return JSON.parse(localStorage.getItem('exercises'));
+}
 
-    static update(user, id, properties) {
-        const updatedExercises = user.exercises.map(e => e.id === id ? {...e, ...properties} : e);
-        const updatedUser = { ...user, exercises: updatedExercises };
-        return updatedUser
-    }
+function persist(data) {
+    localStorage.setItem('exercises', JSON.stringify(data));
+}
 
-    static destroy(user, item) {
-        const updatedExercises = user.exercises.filter(e => e.id !== item.id)
-        const updatedUser = {...user, exercises: updatedExercises}
-        return updatedUser
-    }
+function add(item) {
+    persist([...getExercises(), item]);
+}
+
+function read() {
+    return getExercises();
+}
+
+function find(id) {
+    return getExercises().find(x => x.id === id);
+}
+
+function update(id, properties) {
+    const data = getExercises().map(x => x.id === id ? {...x, ...properties} : x);
+    persist(data);
+}
+
+function destroy(item) {
+    const data = getExercises().filter(x => x.id !== item.id);
+    persist(data);
 }
 
 const EXERCISE_DUMP = [
@@ -42,4 +57,4 @@ const EXERCISE_DUMP = [
     new Exercise("Seitheben mit Kurzhanteln", ['Schultern', 'Frei', 'Push', 'Single-Arm/Leg', 'Light-Weight'].map(findCategory), 0, 'Du hältst eine Hand hinter dem Rücken, vor der Brust oder seitlich am Körper, während du in der anderen Hand die Kurzhantel hast. Erneut führst du beim Ausatmen den Arm nach oben, bis sich dieser auf der Höhe deiner Schulter befindet. Der Arm mit der Kurzhantel ist fast vollständig gestreckt.'),
 ]
 
-export { EXERCISE_DUMP, Exercise };
+export { EXERCISE_DUMP, Exercise, add, read, find, update, destroy };

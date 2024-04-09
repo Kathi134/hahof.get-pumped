@@ -3,16 +3,15 @@ import RandomQuote from "../components/RandomQuote";
 import IconSelector from "../components/input/IconSelector";
 import Calendar from 'react-calendar'
 import '../styles/calendar.css'
-import { useUser } from "../context/UserContext";
 import { useCallback } from "react";
+import { read as readUser, update as updateUser} from "../model/User";
 
 export default function Home() {
-    const {user, setUser} = useUser();
+    const user = readUser();
 
     const handleSelectionSave = useCallback((value) => {
-        const updatedUser = { ...user, activeSchedule: value };
-        setUser(updatedUser);
-    }, [setUser, user]);
+        updateUser({ activeSchedule: value });
+    }, []);
 
     return (<>
         <h1>Get Pumped!</h1>

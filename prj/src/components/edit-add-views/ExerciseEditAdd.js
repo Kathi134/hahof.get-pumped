@@ -1,18 +1,15 @@
 import { useCallback, useRef, useState } from "react";
 import Select from 'react-select';
 import TimeSpanInput from "../input/TimeSpanInput";
-import { useUser } from "../../context/UserContext";
 import { convertToSelectOption } from "../../extentions";
 import { CATEGORY_DUMP, Category } from "../../model/Category";
-import { Exercise } from "../../model/Exercise";
+import { Exercise, add as addExercise, update as updatedExercise } from "../../model/Exercise";
 import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveColor";
 import '../../styles/input.css';
 import EditAddTemplate from "./EditAddTemplate";
 
 
 export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
-    const {setUser} = useUser();
-
     const [estimatedTime, setEstimatedTime] = useState(targetItem?.estimatedTime ?? 150);
     const nameInput = useRef();
     const categoryInput = useRef();
@@ -35,15 +32,14 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
 
     const saveNew = useCallback(() => {
         const {name, categories,  description} = getValues();
-        const newExercise = new Exercise(name, categories, estimatedTime, description)
-        setUser(user => Exercise.add(user, newExercise));
-    }, [getValues, estimatedTime, setUser]);
+        addExercise(new Exercise(name, categories, estimatedTime, description));
+    }, [getValues, estimatedTime]);
 
     const saveEdit = useCallback(() => {
         const {name, categories,  description} = getValues();
-        setUser(user => Exercise.update(user, targetItem.id, {name, categories, estimatedTime, description}))
+        updatedExercise(targetItem.id, {name, categories, estimatedTime, description})
         clearEdit();
-    }, [getValues, targetItem, estimatedTime, setUser, clearEdit]);
+    }, [getValues, targetItem, estimatedTime, clearEdit]);
 
 
     const options = CATEGORY_DUMP.map(convertToSelectOption)

@@ -1,9 +1,9 @@
-import { useUser } from "../context/UserContext";
+import { read } from "../model/User";
 
 export default function UserInfo() {
-    const {user} = useUser();
+    const user = read();
 
     return (
-        <div className="centered-center">User-Id: {user.id}</div>
+        <div className="centered-center">User-Id:<br/> {user.id}</div>
     );
 }
