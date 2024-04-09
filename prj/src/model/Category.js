@@ -1,3 +1,5 @@
+import {v4 as uuid} from 'uuid'
+
 const TIME_FACTORS = {
     'very fast': 0.8,
     'fast': 0.9,
@@ -8,6 +10,7 @@ const TIME_FACTORS = {
 
 class Category {
     constructor(name, timeFactorDescription) {
+        this.id = uuid();
         this.name = name;
         this.timeFactor = TIME_FACTORS[timeFactorDescription];
     }

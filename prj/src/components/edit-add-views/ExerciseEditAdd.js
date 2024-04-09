@@ -47,7 +47,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
 
 
     const options = CATEGORY_DUMP.map(convertToSelectOption)
-    const selectedOption = targetItem?.categories?.map(convertToSelectOption) ?? []
+    const selectedOptions = targetItem?.categories?.map(convertToSelectOption) ?? []
 
     return(<>
         <EditAddTemplate 
@@ -60,10 +60,9 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
                 <input type="text" name="name" ref={nameInput} required defaultValue={targetItem?.name ?? ''}/>
                 <label htmlFor="name">Name</label>
 
-                {/*TODO: on edit are already selected options in the options array again -> we should use .filter() */}
                 <Select 
                     onChange={handleCategoryChange} name="categories" isMulti styles={multiRemoveStyle} theme={selectTheme} ref={categoryInput}
-                    options={options} defaultValue={selectedOption} />
+                    options={options} defaultValue={selectedOptions} />
                 <label htmlFor="categories" >Kategorien</label>
 
                 <TimeSpanInput defaultValue={estimatedTime} onChange={setEstimatedTime}/>
