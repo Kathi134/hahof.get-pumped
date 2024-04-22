@@ -5,7 +5,7 @@ class Schedule {
     constructor(name, intervalDays, workouts, beginningDay) {
         this.id = uuidv4();
         this.name = name;
-        this.intervalDays = intervalDays;
+        this.intervalDays = Number(intervalDays);
         this.beginningDay = isNaN(Number(beginningDay)) ? undefined : Number(beginningDay);
         this.workouts = workouts ?? [];
     }
@@ -34,33 +34,53 @@ const SCHEDULE_DUMP = [
     new Schedule("Oberkörper-Unterkörper-Split", 4, [3,4].map(i => WORKOUT_DUMP[i])),
 ]
 
+function clearISOTime(dateObj) {
+    dateObj.setHours(14)
+    dateObj.setMinutes(0)
+    dateObj.setSeconds(0)
+}
+
+function max(a, b) {
+    if (a>b) 
+        return a
+    return b
+}
+
 function nextWorkouts(schedule, from, to) {
     const today = new Date();
     from = from || new Date(today.getFullYear(), today.getMonth(), 1, 14);
-    to = to || new Date(today.getFullYear(), (today.getMonth() + 1) % 12, 1, 14);
-    from.setHours(14)
-    to.setHours(14)
-    
-    // let beginningWeekDay = schedule.beginningDay
-    // if(!beginningWeekDay) {
-    //     beginningWeekDay = (new Date().getDay()+6) % 7
+    if(!to) {
+        to = new Date(from)
+        to.setDate(from.getDate() + 41)
+    }
+    from = max(from, today)
+    if(schedule.beginningDay !== undefined) {
+        const start = schedule.beginningDay
+        const todayDayBeginningWithMonday = (today.getDay() +6) % 7
+        
+        if(todayDayBeginningWithMonday < start)
+            from.setDate(today.getDate() + (start-todayDayBeginningWithMonday))
+        else if(start < todayDayBeginningWithMonday)
+            from.setDate(today.getDate() + (start-(todayDayBeginningWithMonday-7)))
+    }
+    clearISOTime(from)
+    clearISOTime(to)
 
-        return schedule.workouts.map(element => {
-            let days = []
-            let loopDate = new Date(from)
-            // let foo = beginningWeekDay + element.pointOfTimeInInterval;
-            let foo = element.pointOfTimeInInterval;
-            loopDate.setDate(from.getDate() + foo);
-            while(loopDate < to) {
-                days = [...days, {date: loopDate, workout: element}]
-                // days = [...days, loopDate]
-                loopDate = new Date(loopDate)
-                loopDate.setDate(loopDate.getDate() + schedule.intervalDays)
-            }
-            return days
-        }).reduce((a,b) => [...a, ...b])
-        .sort((a,b) => a.date > b.date);
-    // }
+    return schedule.workouts.map(element => {
+        let days = []
+        let loopDate = new Date(from)
+        // let foo = beginningWeekDay + element.pointOfTimeInInterval;
+        let foo = element.pointOfTimeInInterval;
+        console.log(foo)
+        loopDate.setDate(from.getDate() + foo);
+        while(loopDate < to) {
+            days = [...days, {date: loopDate, workout: element}]
+            loopDate = new Date(loopDate)
+            loopDate.setDate(loopDate.getDate() + schedule.intervalDays)
+        }
+        return days
+    }).reduce((a,b) => [...a, ...b])
+    .sort((a,b) => a.date > b.date);
 }
 
 export {Schedule, SCHEDULE_DUMP, nextWorkouts};

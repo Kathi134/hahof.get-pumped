@@ -18,9 +18,9 @@ export default function Calendar({className, schedule}) {
   const {user} = useUser();
   const [events, setEvents] = useState(nextWorkouts(schedule).map(convertToDisplayableEvent));
 
-  // useEffect(() => {
-  //   setEvents(nextWorkouts(schedule).map(convertToDisplayableEvent))
-  // }, [schedule])
+  useEffect(() => {
+    setEvents(nextWorkouts(schedule).map(convertToDisplayableEvent))
+  }, [schedule])
 
   const myView = useMemo(() => ({
     calendar: {
@@ -31,9 +31,9 @@ export default function Calendar({className, schedule}) {
 
   const customEventContent = useCallback((data) => (
       <>
-        <div>{data.title}</div>
+        <div><b>{data.title}</b></div>
         <div className="md-custom-event-cont">
-          {Math.floor(data.original.time/60)}:{Math.floor(data.original.time%60)} min
+          {Math.floor(data.original.time/60)}:{Math.floor(data.original.time%60)} min geschätzter Aufwand
         </div>
       </>
   ), []);
