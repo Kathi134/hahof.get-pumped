@@ -33,7 +33,7 @@ export default function Calendar({className, schedule}) {
       <>
         <div><b>{data.title}</b></div>
         <div className="md-custom-event-cont">
-          {Math.floor(data.original.time/60)}:{Math.floor(data.original.time%60)} min geschätzter Aufwand
+          Dauer: {secondsToHumanReadable(data.original.time)} Stunden
         </div>
       </>
   ), []);
