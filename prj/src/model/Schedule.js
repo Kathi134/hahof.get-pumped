@@ -47,6 +47,9 @@ function max(a, b) {
 }
 
 function nextWorkouts(schedule, from, to) {
+    if(!schedule)
+        return []
+
     const today = new Date();
     from = from || new Date(today.getFullYear(), today.getMonth(), 1, 14);
     if(!to) {

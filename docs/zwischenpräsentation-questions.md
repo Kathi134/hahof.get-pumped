@@ -19,3 +19,4 @@
 - einige verschiedene Komponenten mit ähnlicher Struktur und Funktionalität -> weiter generalisieren?
     - Bsp. Workout/Schedule/ExerciseDetail (Oben im Header Edit, unten details)
     - Schedules/Exercises
+## Calendar lazy fallback funtkioniert iwie nicht
