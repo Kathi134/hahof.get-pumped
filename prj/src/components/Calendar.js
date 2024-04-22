@@ -1,8 +1,11 @@
 
 
-import { Button, Eventcalendar, getJson, setOptions, Toast, localeDe  } from '@mobiscroll/react';
+import { Eventcalendar, setOptions, localeDe  } from '@mobiscroll/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import '@mobiscroll/react/dist/css/mobiscroll.min.css';
+// import '@mobiscroll/react/dist/css/mobiscroll.min.css';
+import '../styles/custom-calendar.css';
+import { nextWorkouts } from '../model/Schedule';
+import { useUser } from '../context/UserContext';
 
 
 setOptions({
@@ -11,104 +14,53 @@ setOptions({
   themeVariant: 'light'
 });
 
-export default function Calendar() {
-  const [myEvents, setEvents] = useState([]);
-  const [isToastOpen, setToastOpen] = useState(false);
-  const [toastText, setToastText] = useState();
+export default function Calendar({className, schedule}) {
+  const {user} = useUser();
+  const [events, setEvents] = useState(nextWorkouts(schedule).map(convertToDisplayableEvent));
 
-  const myView = useMemo(
-    () => ({
-      calendar: {
-        labels: false,
-        popover: true,
-        popoverClass: 'custom-event-popover',
-      },
-    }),
-    [],
-  );
+  // useEffect(() => {
+  //   setEvents(nextWorkouts(schedule).map(convertToDisplayableEvent))
+  // }, [schedule])
 
-  const handleToastClose = useCallback(() => {
-    setToastOpen(false);
-  }, []);
-
-  const getParticipant = useCallback((id) => {
-    switch (id) {
-      case 1:
-        return {
-          img: 'https://img.mobiscroll.com/demos/m1.png',
-          name: 'Barry L.',
-        };
-      case 2:
-        return {
-          img: 'https://img.mobiscroll.com/demos/f1.png',
-          name: 'Hortense T.',
-        };
-      case 3:
-        return {
-          img: 'https://img.mobiscroll.com/demos/m2.png',
-          name: 'Carl H.',
-        };
-      default: return {};
-    }
-  }, []);
-
-  const add = useCallback(
-    (ev, data) => {
-      ev.stopPropagation();
-      setToastText(getParticipant(data.participant).name + "'s event clicked");
-      setToastOpen(true);
+  const myView = useMemo(() => ({
+    calendar: {
+      labels: true,
+      popover: true,
     },
-    [getParticipant],
-  );
+  }), []);
 
-  const customEventContent = useCallback(
-    (data) => (
+  const customEventContent = useCallback((data) => (
       <>
         <div>{data.title}</div>
         <div className="md-custom-event-cont">
-          <img className="md-custom-event-img" src={getParticipant(data.original.participant).img} alt="som"/>
-          <div className="mbsc-custom-event-name">{getParticipant(data.original.participant).name}</div>
-          <Button className="md-custom-event-btn" color="primary" variant="outline" onClick={(domEvent) => add(domEvent, data.original)}>
-            Add participant
-          </Button>
+          {Math.floor(data.original.time/60)}:{Math.floor(data.original.time%60)} min
         </div>
       </>
-    ),
-    [add, getParticipant],
-  );
+  ), []);
 
-  useEffect(() => {
-    getJson(
-      'https://trial.mobiscroll.com/custom-events/',
-      (events) => {
-        setEvents(events);
-      },
-      'jsonp',
-    );
-  }, []);
+  function convertToDisplayableEvent(n) {
+    return { // toISOString convertion shifts 1 date back because of timezones
+      "id": `${n.workout.id}-${n.date.getDate()}`,
+      "start": n.date.toISOString(),
+      "end": n.date.toISOString(),
+      "title": n.workout.name,
+      "time": n.workout.usedTime,
+      "color": "var(--orange)"
+    }
+  };
+
+  const handleMonthChange = useCallback((data) => {
+    const nexts = nextWorkouts(user.activeSchedule, data.firstDay, data.lastDay)
+    setEvents(nexts.map(convertToDisplayableEvent));
+  }, [setEvents, user.activeSchedule])
 
   return (
     <>
       <Eventcalendar
-        clickToCreate={false}
-        dragToCreate={false}
-        dragToMove={false}
-        dragToResize={false}
-        eventDelete={false}
-        renderEventContent={customEventContent}
-        data={myEvents}
-        view={myView}
+        clickToCreate={false} dragToCreate={false} dragToMove={false} dragToResize={false} eventDelete={false} 
+        renderEventContent={customEventContent} data={events} view={myView} onPageChange={handleMonthChange}
+        className={className}
       />
-      <Toast message={toastText} isOpen={isToastOpen} onClose={handleToastClose} />
     </>
   );
 }
-
-// import { Eventcalendar } from "@mobiscroll/react";
-// import '@mobiscroll/react/dist/css/mobiscroll.min.css';
-
-// export default function Calendar() {
-//   return <>
-//     <Eventcalendar />
-//   </>
-// }
