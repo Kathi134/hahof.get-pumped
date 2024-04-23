@@ -31,5 +31,9 @@ export const secondsToHumanReadable = (value) => {
   const minutes = Math.floor((value / 60) % 60);
   const seconds = Math.floor((value / 1) % 60);
 
-  return `${hours}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+  let text = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  if(hours)
+    return `${hours}:${text} h`;
+  else
+    return `${text} min`
 }

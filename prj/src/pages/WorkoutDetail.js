@@ -6,6 +6,7 @@ import { SimpleCircleButton } from "../components/input/CircleButton";
 import WorkoutEditAdd from "../components/edit-add-views/WorkoutEditAdd";
 import PropertyDisplay from "../components/PropertyDisplay";
 import SetList from "../components/SetList";
+import { secondsToHumanReadable } from "../extentions";
 
 export default function WorkoutDetail() {
     const {sId, wId} = useParams();
@@ -39,7 +40,7 @@ export default function WorkoutDetail() {
                 Tag {workout.pointOfTimeInInterval+1} im Trainingsintervall
             </PropertyDisplay>
             <PropertyDisplay icon='IoTime'>
-                {Math.floor(workout.usedTime/60)}:{Math.floor(workout.usedTime%60)} min
+                {secondsToHumanReadable(workout.usedTime)}
             </PropertyDisplay>
             <PropertyDisplay icon='FaTags'>
                 {workout.categories?.map(c => c.name).join(', ')}

@@ -5,6 +5,7 @@ import { useUser } from "../context/UserContext";
 import { useState } from "react";
 import PropertyDisplay from "../components/PropertyDisplay";
 import ExerciseEditAdd from "../components/edit-add-views/ExerciseEditAdd";
+import { secondsToHumanReadable } from "../extentions";
 
 export default function ExerciseDetail() {
     const {id} = useParams();
@@ -23,7 +24,7 @@ export default function ExerciseDetail() {
 
             <h2 className="first">Details</h2>
             <PropertyDisplay icon='IoTime'>
-                {Math.floor(exercise.estimatedTime/60)}:{Math.floor(exercise.estimatedTime%60)} min / Satz
+                {secondsToHumanReadable(exercise.estimatedTime)} / Satz
             </PropertyDisplay>
             <PropertyDisplay icon='FaTags'>
                 {exercise.categories.map(c => c.name).join(', ')}

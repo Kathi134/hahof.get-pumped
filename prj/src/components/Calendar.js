@@ -33,7 +33,7 @@ export default function Calendar({className, schedule}) {
       <>
         <div className='royalblue'>{data.title}</div>
         <div className="md-custom-event-cont">
-          Dauer: {secondsToHumanReadable(data.original.time)} Stunden
+          Dauer: {secondsToHumanReadable(data.original.time)}
         </div>
       </>
   ), []);
