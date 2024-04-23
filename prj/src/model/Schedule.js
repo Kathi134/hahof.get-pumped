@@ -48,7 +48,7 @@ function max(a, b) {
 
 // wenn dienstag ist und das workout am montag beginnt, will ich trd die do, sa termine schon sehen
 function nextWorkouts(schedule, from, to) {
-    if(!schedule)
+    if(!schedule || schedule.workouts.length === 0)
         return []
 
     const today = new Date();
