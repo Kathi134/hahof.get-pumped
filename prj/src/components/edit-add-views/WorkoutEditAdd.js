@@ -1,11 +1,11 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { useSearchParams, useParams } from "react-router-dom";
 import '../../styles/input.css';
 import EditAddTemplate from "./EditAddTemplate";
 import Select from 'react-select';
 import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveColor";
 import TimeSpanInput from "../input/TimeSpanInput";
-import { CATEGORY_DUMP } from "../../model/Category";
+import { CATEGORY_DUMP, findCategory } from "../../model/Category";
 import { convertToSelectOption } from "../../extentions";
 import { Workout } from "../../model/Workout";
 import { useUser } from "../../context/UserContext";
@@ -19,14 +19,16 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
     const {id} = useParams();
     const schedule = forSchedule ?? user.schedules.find(s => s.id === id);
     
-    const nameInput = useRef();
-    const categoryInput = useRef();
+    const [name, setName] = useState(targetItem?.name ?? '');
+    const [categories, setCategories] = useState(targetItem?.categories?.map(c => findCategory(c.name)).map(convertToSelectOption) ?? []);
     const [estimatedTime, setEstimatedTime] = useState(targetItem?.usedTime ?? 0);
     const [workoutItems, setWorkoutItems] = useState(targetItem?.workoutItems ?? []);
     //  TODO: maybe instead of creating states for all properties create an empty workout?
 
     
     const handleCategoryChange = useCallback((value) => {
+        const categories = value.map(x => x.value);
+        setCategories(categories.map(convertToSelectOption))
         // TODO: order options in + workoutitem differently
     }, []);
 
@@ -36,26 +38,20 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
     }, [setWorkoutItems, setEstimatedTime]);
 
 
-    const getValues = useCallback(() => {
-        const name = nameInput.current.value;
-        const categories = categoryInput.current.getValue().map(x => x.value);
-        return {name, categories};
-    }, [nameInput, categoryInput]);
-
     const saveNew = useCallback(() => {
-        const {name, categories} = getValues();
-        const newWorkout = new Workout(name, day, categories, workoutItems);
+        const newWorkout = new Workout(name, day, categories.map(c=>c.value), workoutItems);
         const updatedSchedule = Workout.add(schedule, newWorkout);
         setUser(user => Schedule.update(user, schedule.id, updatedSchedule))
-    }, [getValues, day, workoutItems, schedule, setUser]);
+    }, [categories, name, day, workoutItems, schedule, setUser]);
 
     const saveEdit = useCallback(() => {
-        const {name, categories} = getValues();
-        const updatedSchedule = Workout.update(schedule, targetItem.id, {name, day, categories, workoutItems})
+        const updatedSchedule = Workout.update(schedule, targetItem.id, {name, day, categories: categories.map(c=>c.value), workoutItems})
         setUser(user => Schedule.update(user, schedule.id, updatedSchedule))
         clearEdit();
-    }, [getValues, day, workoutItems, schedule, setUser, targetItem, clearEdit])
+    }, [categories, name, day, workoutItems, schedule, setUser, targetItem, clearEdit])
 
+
+    const options = CATEGORY_DUMP.map(convertToSelectOption)
 
     return(<>
         <EditAddTemplate 
@@ -67,12 +63,12 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
             <div className="vertical-container">
                 <h2 className="first">Details</h2>
                 
-                <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
+                <input type="text" name="name" required value={name} onChange={(e) => setName(e.target.value)}/>
                 <label htmlFor="name">Name</label>
 
                 <Select 
-                    onChange={handleCategoryChange} name="categories" isMulti styles={multiRemoveStyle} theme={selectTheme} ref={categoryInput}
-                    options={CATEGORY_DUMP.map(convertToSelectOption)} defaultValue={targetItem?.categories?.map(convertToSelectOption) ?? []} />
+                    onChange={handleCategoryChange} name="categories" isMulti styles={multiRemoveStyle} theme={selectTheme}
+                    options={options} value={categories} />
                 <label htmlFor="categories" >Kategorien</label>
 
                 <TimeSpanInput disabled defaultValue={estimatedTime}/>
