@@ -6,24 +6,24 @@ import { useCallback, useState } from "react";
 import Calendar from './Calendar';
 import '../styles/input.css'
 
-// wenn home geöffnet wird nachdem es änderungen an dem aktiven schedule gab wirds nicht getrackt
-// TODO: -> in active schedule maybe keine ganze reference speichern sondern ne id
-
 export default function NextWorkouts({className}) {
     const {user, setUser} = useUser();
-    const [schedule, setSchedule] = useState(user.activeSchedule)
-
+    const getScheduleFromId = useCallback((id) => {
+        return user.schedules.find(s => s.id === id)
+    });
+    const [schedule, setSchedule] = useState(getScheduleFromId(user.activeSchedule) ?? undefined)
+    
     const handleSelectionSave = useCallback((value) => {
-        const updatedUser = { ...user, activeSchedule: value };
+        const updatedUser = { ...user, activeSchedule: value.id };
         setUser(updatedUser);
-        setSchedule(value);
+        setSchedule(getScheduleFromId(value.id));
     }, [setUser, user]);
 
 
     return (<>
         <Calendar className={className} schedule={schedule}/>
         <IconSelector 
-            selectedValue={user.activeSchedule} options={user.schedules}
+            selectedValue={schedule} options={user.schedules}
             selectionCallback={handleSelectionSave}
             fallbackSelectedValue="Kein aktiver Plan" em iconJSX={<VscFolderActive/>}
         />
