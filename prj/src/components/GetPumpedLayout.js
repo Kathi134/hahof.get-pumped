@@ -2,7 +2,6 @@ import '../styles/index.css'
 import Header from './Header';
 import MenuItem from "./MenuItem";
 import '../styles/menu.css'
-// import RandomQuote from './RandomQuote';
 
 export default function GetPumpedLayout({children}) {
     return (<>

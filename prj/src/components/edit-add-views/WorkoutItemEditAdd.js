@@ -4,8 +4,7 @@ import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveCol
 import { SimpleCircleButton } from "../input/CircleButton";
 import { useUser } from '../../context/UserContext';
 import { convertToSelectOption } from '../../extentions';
-import { useRef, useState } from 'react';
-import { useCallback } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { Set, WorkoutItem } from '../../model/WorkoutItem';
 import AddSetButton from './AddSetButton';
 import SetList from '../SetList';

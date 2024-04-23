@@ -2,7 +2,6 @@
 
 import { setOptions, localeDe  } from '@mobiscroll/react';
 import { Suspense, useCallback, useMemo, useState, lazy } from 'react';
-// import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { nextWorkouts } from '../model/Schedule';
 import { secondsToHumanReadable } from '../extentions';
 import { Loading } from './Loading';

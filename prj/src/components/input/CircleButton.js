@@ -1,5 +1,4 @@
-import { IoMdAddCircle } from "react-icons/io";
-import { IoIosCheckmarkCircle } from "react-icons/io";
+import { IoMdAddCircle, IoIosCheckmarkCircle } from "react-icons/io";
 import { RiEditCircleFill } from "react-icons/ri";
 import { HiPlus } from "react-icons/hi";
 import { Link } from "react-router-dom";
