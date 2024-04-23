@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { useUser } from "../../context/UserContext";
 import { Schedule } from "../../model/Schedule";
 import '../../styles/input.css';
@@ -17,35 +17,25 @@ import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveCol
 
 export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     const { setUser } = useUser();
-    const [weekday, setWeekday] = useState(targetItem?.beginningDay ?? 0);
-
-    const nameInput = useRef();
-    const intervalInput = useRef();
-    const beginningDayInput = useRef();
-
-
-    const getValues = useCallback(() => {
-        const name = nameInput.current.value;
-        const intervalDays = intervalInput.current.value;
-        const beginningDay = beginningDayInput.current.getValue()[0]?.value;
-        return {name, intervalDays, beginningDay};
-    }, [nameInput, intervalInput, beginningDayInput]);
+    const [name, setName] = useState(targetItem?.name ?? '');
+    const [intervalDays, setIntervalDays] = useState(targetItem?.intervalDays ?? 7);
+    const [beginningDay, setBeginningDay] = useState({
+        value: targetItem?.beginningDay ?? 0, 
+        label: WEEKDAYS.fullGer[targetItem?.beginningDay ?? 0]
+    });
 
     const saveNew = useCallback(() => {
-        const {name, intervalDays, beginningDay} = getValues();
-        const newSchedule = new Schedule(name, intervalDays, [], beginningDay);
+        const newSchedule = new Schedule(name, intervalDays, [], beginningDay.value);
         setUser(user => Schedule.add(user, newSchedule));
-    }, [getValues, setUser]);
+    }, [name, intervalDays, beginningDay, setUser]);
 
     const saveEdit = useCallback(() => {
-        const {name, intervalDays, beginningDay} = getValues();
-        setUser(user => Schedule.update(user, targetItem.id, {name, intervalDays, beginningDay}))
+        setUser(user => Schedule.update(user, targetItem.id, {name, intervalDays, beginningDay: beginningDay.value}))
         clearEdit();
-    }, [getValues, targetItem, setUser, clearEdit]);
+    }, [name, intervalDays, beginningDay, targetItem, setUser, clearEdit]);
 
 
     const options = WEEKDAYS.fullGer.map((w, i) => ({value: i, label: w}))
-    const selectedOption = {value: weekday, label: WEEKDAYS.fullGer[weekday]}
     
     return(<>
         <EditAddTemplate 
@@ -55,16 +45,16 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
             onBack={edit ? clearEdit : undefined}
         >
             <div className="vertical-container">
-                <input type="text" name="name" ref={nameInput} defaultValue={targetItem?.name ?? ''} required/>
+                <input type="text" name="name" value={name} onChange={(e) => setName(e.target.value)} required/>
                 <label htmlFor="name">Name</label>
 
-                <span><input type="number" name="interval" ref={intervalInput} defaultValue={targetItem?.intervalDays ?? 7}/> Tage</span>
+                <span><input type="number" name="interval" value={intervalDays} onChange={(e) => setIntervalDays(e.target.value)}/> Tage</span>
                 <label htmlFor="interval">Trainingsintervall</label>
 
                 <Select 
-                    onChange={(value) => setWeekday(value)} name="beginningDay" ref={beginningDayInput}
+                    onChange={setBeginningDay} name="beginningDay"
                     styles={multiRemoveStyle} theme={selectTheme} isClearable 
-                    options={options} defaultValue={selectedOption} />
+                    options={options} value={beginningDay} />
                 <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>
             </div>
         </EditAddTemplate>
