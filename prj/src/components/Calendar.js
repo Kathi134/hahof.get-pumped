@@ -1,14 +1,12 @@
 
 
-import { Eventcalendar, setOptions, localeDe  } from '@mobiscroll/react';
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { setOptions, localeDe  } from '@mobiscroll/react';
+import { Suspense, useCallback, useMemo, useState, lazy } from 'react';
 // import '@mobiscroll/react/dist/css/mobiscroll.min.css';
-import '../styles/custom-calendar.css';
 import { nextWorkouts } from '../model/Schedule';
-import { useUser } from '../context/UserContext';
 import { secondsToHumanReadable } from '../extentions';
-import { lazy } from 'react';
 import { Loading } from './Loading';
+import '../styles/custom-calendar.css';
 
 
 setOptions({
@@ -18,12 +16,12 @@ setOptions({
 });
 
 export default function Calendar({className, schedule}) {
-  const {user} = useUser();
-  const [events, setEvents] = useState(nextWorkouts(schedule).map(convertToDisplayableEvent));
+  const [timespan, setTimespan] = useState({from: undefined, to: undefined})
 
-  useEffect(() => {
-    setEvents(nextWorkouts(schedule).map(convertToDisplayableEvent))
-  }, [schedule])
+  const events = useMemo(
+    () => nextWorkouts(schedule, timespan.from, timespan.to).map(convertToDisplayableEvent),
+    [schedule, timespan]
+  );
 
   const myView = useMemo(() => ({
     calendar: {
@@ -54,9 +52,8 @@ export default function Calendar({className, schedule}) {
   };
 
   const handleMonthChange = useCallback((data) => {
-    const nexts = nextWorkouts(user.activeSchedule, data.firstDay, data.lastDay)
-    setEvents(nexts.map(convertToDisplayableEvent));
-  }, [setEvents, user.activeSchedule])
+    setTimespan({from: data.firstDay, to: data.lastDay});
+  }, [setTimespan])
 
   const Eventcalendar = lazy(() => import('@mobiscroll/react').then(module => ({ default: module.Eventcalendar })));
 
