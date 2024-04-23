@@ -15,10 +15,9 @@
 - teilweise durch usage von reacticons bisschen unschön, weil im komponenten code "inline" styling mäßig gemacht wird statt dynamische css klassen
 - zb CircleButton
 - in IconSelector mit IconContextProvider erwartet sogar ein inline style object afaik?
-## generische komponenten
-- einige verschiedene Komponenten mit ähnlicher Struktur und Funktionalität -> weiter generalisieren?
-    - Bsp. Workout/Schedule/ExerciseDetail (Oben im Header Edit, unten details)
-    - Schedules/Exercises
-## Calendar lazy fallback funtkioniert iwie nicht
-- am handy trd weiß beim loading
-## Dialog bisschen doppelt gemoppelt?
+## Calendar 
+- lazy fallback am handy funktioniert iwie nicht: trd weiß beim loading (auch ohne events -> Ladedauer liegt an importierter EventCalendar component)
+- bei ausgewähltem plan und schnellem page (monats) wechsel console error
+## Dialog
+- alle nutzenden komponenten brauchen onClick, onConfirm und onCancel und setzen darin nochmal den state, der eig in der dialog komponente selbst schon gesetzt wurde
+    - nur wie dann den auslöser für jetzt bitte öffnen geben?

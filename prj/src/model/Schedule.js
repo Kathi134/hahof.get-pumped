@@ -73,9 +73,7 @@ function nextWorkouts(schedule, from, to) {
     return schedule.workouts.map(element => {
         let days = []
         let loopDate = new Date(from)
-        // let foo = beginningWeekDay + element.pointOfTimeInInterval;
-        let foo = element.pointOfTimeInInterval;
-        loopDate.setDate(from.getDate() + foo);
+        loopDate.setDate(from.getDate() + element.pointOfTimeInInterval);
         while(loopDate < to) {
             days = [...days, {date: loopDate, workout: element}]
             loopDate = new Date(loopDate)
