@@ -9,7 +9,7 @@
     - Probleme dabei: daten ein mal statisch aus local storage geholt und dann nicht dynamisch geupdated on model changes -> es muss nochmal manually setState(model.readAll()) gecallt werden, wenn man weiß dass sich was geändert hat (s.pages/Exercises) evtl unschön?
 ## EditItem Handling
 - konkret bei WorkoutItem
-- wenn neues erzeugt wird, leiber alle inputs einzeln mit useRef einsammeln und erst auf save createn und storen ?
+- wenn neues erzeugt wird, leiber alle inputs einzeln als state einsammeln und erst auf save createn und storen ?
 - oder von anfang an ein leeres item createn, deren properties in den Input tags nutzen und onchange setzen -> dadurch on save nur noch persist nötig ?
 ## Styling der Icons direkt im HTML unschön
 - teilweise durch usage von reacticons bisschen unschön, weil im komponenten code "inline" styling mäßig gemacht wird statt dynamische css klassen
@@ -21,3 +21,4 @@
     - Schedules/Exercises
 ## Calendar lazy fallback funtkioniert iwie nicht
 - am handy trd weiß beim loading
+## Dialog bisschen doppelt gemoppelt?

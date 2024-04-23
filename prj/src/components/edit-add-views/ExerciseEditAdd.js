@@ -56,7 +56,6 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
 
                 <TimeSpanInput defaultValue={estimatedTime} onChange={setEstimatedTime}/>
                 <label htmlFor="estimatedTime">Zeitaufwand/Satz (inkl. Erholung)</label>
-                {/* todo evtl default value zu value chagnen`? */}
 
                 <div className="vertical-container">
                     <textarea name="description" value={description} onChange={(e) => setDescription(e.target.value)}></textarea>

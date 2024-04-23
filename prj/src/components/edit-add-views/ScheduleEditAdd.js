@@ -8,13 +8,6 @@ import WEEKDAYS from "../../model/Weekday";
 import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveColor";
 
 
-// TODO: check if there are possibilities to optimize this using inheritance
-// eg: abstract EditAddTemplate
-// requires: getValues(), saveNew() and saveEdit()
-
-// TODO: check further if there are possibilities to make this generic
-// eg: EditAddTemplate<Schedule extends EditAddable>
-
 export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     const { setUser } = useUser();
     const [name, setName] = useState(targetItem?.name ?? '');

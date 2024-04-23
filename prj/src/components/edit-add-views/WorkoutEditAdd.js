@@ -23,7 +23,6 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
     const [categories, setCategories] = useState(targetItem?.categories?.map(c => findCategory(c.name)).map(convertToSelectOption) ?? []);
     const [estimatedTime, setEstimatedTime] = useState(targetItem?.usedTime ?? 0);
     const [workoutItems, setWorkoutItems] = useState(targetItem?.workoutItems ?? []);
-    //  TODO: maybe instead of creating states for all properties create an empty workout?
 
     
     const handleCategoryChange = useCallback((value) => {
