@@ -5,8 +5,11 @@
     "dependencies": {
         "@coreui/coreui": "^5.0.0",
         "@coreui/react": "^5.0.0",
+        "@emotion/react": "^11.11.4",
+        "@emotion/styled": "^11.11.5",
         "@mobiscroll/react": "npm:@mobiscroll/react-trial@^5.29.1",
         "@mui/base": "^5.0.0-beta.40",
+        "@mui/material": "^5.15.15",
         "@testing-library/user-event": "^13.5.0",
         "mobiscroll-react": "^4.0.0",
         "moment": "^2.30.1",

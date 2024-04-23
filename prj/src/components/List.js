@@ -1,21 +1,27 @@
 import { Link } from "react-router-dom";
 import { RxCross2 } from "react-icons/rx";
-import { useState, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import Dialog from "./input/Dialog";
 
 export default function List({data, columns, deletable, onDeleteConfirm}) {
     const [itemToDelete, setItemToDelete] = useState({})
-    const deleteDialog = useRef();
+    const [openDialog, setOpenDialog] = useState(false);
     
     const handleDeleteClick = useCallback((item) => {
         setItemToDelete(item);
-        deleteDialog.current.showModal();
-    }, [setItemToDelete, deleteDialog]);
+        setOpenDialog(true);
+    }, [setItemToDelete]);
 
     const handleDialogConfirm = useCallback(() => {
         onDeleteConfirm(itemToDelete);
         setItemToDelete({});
+        setOpenDialog(false);
     }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
+
+    const handleDialogCancel = useCallback(() => {
+        setItemToDelete({});
+        setOpenDialog(false);
+    }, [setItemToDelete]);
 
     return (<>
         <table role="list"><tbody>
@@ -33,6 +39,6 @@ export default function List({data, columns, deletable, onDeleteConfirm}) {
             )}
         </tbody></table>
         
-        <Dialog ref={deleteDialog} onCancel={() => setItemToDelete({})} onConfirm={handleDialogConfirm} text={`${itemToDelete?.name} wirklich löschen?`}/>
+        <Dialog isOpen={openDialog} onCancel={handleDialogCancel} onConfirm={handleDialogConfirm} text={`${itemToDelete?.name} wirklich löschen?`}/>
     </>);
 }

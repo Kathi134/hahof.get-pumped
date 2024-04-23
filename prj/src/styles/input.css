@@ -46,16 +46,30 @@ input[type=number] {
 }
 
 dialog {
+    position: fixed;
     font-size: 1rem;
     border-radius: 0;
     padding: 1rem;
     border-radius: 0.25rem;
     border: 0px;
     width: 70%;
+    z-index: 1000;
+    top: 40%;
 }
   
 dialog::backdrop {
     backdrop-filter: blur(0.15rem);
+}
+
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--transparent-mediumgrey);
+    backdrop-filter: blur(0.15rem);
+    z-index: 999;
 }
   
 dialog p {

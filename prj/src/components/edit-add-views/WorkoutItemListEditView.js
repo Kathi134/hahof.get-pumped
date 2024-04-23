@@ -10,7 +10,7 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     const [idsWithDetailExpanded, setIdsWithDetailExpanded] = useState([]);
     const [isAddingWorkoutItem, setIsAddingWorkoutItem] = useState(false);
     const [itemToDelete, setItemToDelete] = useState({})
-    const deleteDialog = useRef();
+    const [openDialog, setOpenDialog] = useState(false);
 
     const toggleDetails = useCallback((id) => {
         setIdsWithDetailExpanded(idsWithDetailExpanded => 
@@ -48,13 +48,19 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     // deleting an item
     const handleDeleteAttempt = useCallback((item) => {
         setItemToDelete(() => item);
-        deleteDialog.current.showModal();
-    }, [deleteDialog]);
+        setOpenDialog(true);
+    }, []);
 
     const handleDeleteConfirm = useCallback(() => {
         const updatedWorkoutItems = workoutItems.filter(wi => wi.id !== itemToDelete.id);
         onSaveChanges(updatedWorkoutItems)
         setItemToDelete(() => {});
+        setOpenDialog(false);
+    }, [itemToDelete, workoutItems, onSaveChanges]);
+
+    const handleDeleteCancel = useCallback(() => {
+        setItemToDelete(() => {});
+        setOpenDialog(false);
     }, [itemToDelete, workoutItems, onSaveChanges]);
 
 
@@ -78,7 +84,7 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
                 )}
             </tbody>
         </table>
-        <Dialog ref={deleteDialog} onCancel={() => setItemToDelete({})} onConfirm={handleDeleteConfirm} 
+        <Dialog isOpen={openDialog} onCancel={handleDeleteCancel} onConfirm={handleDeleteConfirm} 
             text={`${itemToDelete?.exercise?.name} wirklich aus diesem Plan entfernen?`}/>
     </>)
 }

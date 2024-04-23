@@ -5,11 +5,11 @@ import { LinkCircleButton } from './CircleButton';
 import { Link } from 'react-router-dom';
 import Dialog from './Dialog';
 import { RxCross2 } from 'react-icons/rx';
-import { useState, useRef, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteConfirm }) {
     const [itemToDelete, setItemToDelete] = useState({})
-    const deleteDialog = useRef();
+    const [openDialog, setOpenDialog] = useState(false);
 
     function indexToText(index) {
         return Number(numberOfSquares) !== 7 
@@ -19,12 +19,18 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteCon
     
     const handleDeleteClick = useCallback((item) => {
         setItemToDelete(item);
-        deleteDialog.current.showModal();
-    }, [setItemToDelete, deleteDialog]);
+        setOpenDialog(true);
+    }, [setItemToDelete]);
 
     const handleDialogConfirm = useCallback(() => {
         onDeleteConfirm(itemToDelete);
         setItemToDelete({});
+        setOpenDialog(false);
+    }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
+
+    const handleDialogCancel = useCallback(() => {
+        setItemToDelete({});
+        setOpenDialog(false);
     }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
 
     const indices = Array.from({ length: numberOfSquares }, (_, index) => index);
@@ -50,7 +56,7 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteCon
             </td>
         </tr>)}
         </tbody></table>
-        <Dialog ref={deleteDialog} onCancel={() => setItemToDelete({})} onConfirm={handleDialogConfirm} text={`${itemToDelete?.name} wirklich löschen?`}/>
+        <Dialog isOpen={openDialog} onCancel={handleDialogCancel} onConfirm={handleDialogConfirm} text={`${itemToDelete?.name} wirklich löschen?`}/>
     </>);
 };
 
