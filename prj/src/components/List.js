@@ -10,18 +10,18 @@ export default function List({data, columns, deletable, onDeleteConfirm}) {
     const handleDeleteClick = useCallback((item) => {
         setItemToDelete(item);
         setOpenDialog(true);
-    }, [setItemToDelete]);
+    }, []);
 
     const handleDialogConfirm = useCallback(() => {
         onDeleteConfirm(itemToDelete);
         setItemToDelete({});
         setOpenDialog(false);
-    }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
+    }, [itemToDelete, onDeleteConfirm]);
 
     const handleDialogCancel = useCallback(() => {
         setItemToDelete({});
         setOpenDialog(false);
-    }, [setItemToDelete]);
+    }, []);
 
     return (<>
         <table role="list"><tbody>

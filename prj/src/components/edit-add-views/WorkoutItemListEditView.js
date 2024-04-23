@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import '../../styles/input.css';
 import { SimpleCircleButton } from "../input/CircleButton";
 import WorkoutItemEditAdd from "./WorkoutItemEditAdd";
@@ -61,7 +61,7 @@ export default function WorkoutItemListEditView({workoutItems, onSaveChanges}) {
     const handleDeleteCancel = useCallback(() => {
         setItemToDelete(() => {});
         setOpenDialog(false);
-    }, [itemToDelete, workoutItems, onSaveChanges]);
+    }, []);
 
 
     return (<>

@@ -20,18 +20,18 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteCon
     const handleDeleteClick = useCallback((item) => {
         setItemToDelete(item);
         setOpenDialog(true);
-    }, [setItemToDelete]);
+    }, []);
 
     const handleDialogConfirm = useCallback(() => {
         onDeleteConfirm(itemToDelete);
         setItemToDelete({});
         setOpenDialog(false);
-    }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
+    }, [onDeleteConfirm, itemToDelete]);
 
     const handleDialogCancel = useCallback(() => {
         setItemToDelete({});
         setOpenDialog(false);
-    }, [setItemToDelete, itemToDelete, onDeleteConfirm]);
+    }, []);
 
     const indices = Array.from({ length: numberOfSquares }, (_, index) => index);
     return (<>

@@ -1,9 +1,7 @@
 import { MdCancel, MdCheckCircle } from "react-icons/md";
-import { forwardRef, useCallback, useState, useEffect } from "react";
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
+import { useCallback, useState, useEffect } from "react";
 
-export default forwardRef(function Dialog({onCancel, onConfirm, text, isOpen}, ref) {
+export default function Dialog({onCancel, onConfirm, text, isOpen}) {
     const [open, setOpen] = useState(isOpen);
 
     useEffect(() => {
@@ -30,4 +28,4 @@ export default forwardRef(function Dialog({onCancel, onConfirm, text, isOpen}, r
         </dialog>
         {open && <div className="backdrop" />}    
     </>);
-});
+}
