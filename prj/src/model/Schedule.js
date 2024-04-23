@@ -46,6 +46,7 @@ function max(a, b) {
     return b
 }
 
+// wenn dienstag ist und das workout am montag beginnt, will ich trd die do, sa termine schon sehen
 function nextWorkouts(schedule, from, to) {
     if(!schedule)
         return []
@@ -74,7 +75,6 @@ function nextWorkouts(schedule, from, to) {
         let loopDate = new Date(from)
         // let foo = beginningWeekDay + element.pointOfTimeInInterval;
         let foo = element.pointOfTimeInInterval;
-        console.log(foo)
         loopDate.setDate(from.getDate() + foo);
         while(loopDate < to) {
             days = [...days, {date: loopDate, workout: element}]
@@ -82,7 +82,8 @@ function nextWorkouts(schedule, from, to) {
             loopDate.setDate(loopDate.getDate() + schedule.intervalDays)
         }
         return days
-    }).reduce((a,b) => [...a, ...b])
+    })
+    .reduce((a,b) => [...a, ...b])
     .sort((a,b) => a.date > b.date);
 }
 
