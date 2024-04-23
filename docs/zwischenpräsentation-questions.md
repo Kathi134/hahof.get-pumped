@@ -20,3 +20,4 @@
     - Bsp. Workout/Schedule/ExerciseDetail (Oben im Header Edit, unten details)
     - Schedules/Exercises
 ## Calendar lazy fallback funtkioniert iwie nicht
+- am handy trd weiß beim loading

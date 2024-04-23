@@ -17389,3 +17389,10 @@ mbsc-time {
 .mbsc-calendar-cell.mbsc-flex-1-0-0.mbsc-calendar-day.mbsc-ios.mbsc-ltr.mbsc-calendar-day-labels.mbsc-selected div .mbsc-calendar-cell-text.mbsc-calendar-day-text.mbsc-ios {
     background-color: var(--orange);
 }
+
+.loading-panel {
+    height: 345.8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

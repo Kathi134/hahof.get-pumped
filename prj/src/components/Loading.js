@@ -1,9 +1,9 @@
+import BeatLoader from "react-spinners/BeatLoader";
+
 export function Loading({ className }) {
     return (
-        <div className={`${className} glimmer-panel`}>
-            {Array.from({ length: 11 }, (_, index) => (
-                <div key={index} className="glimmer-line" />
-            ))}
+        <div className={`${className} loading-panel`} >
+            <BeatLoader color="var(--orange)" loading={true}/>
         </div>
     );
 }
