@@ -6,6 +6,9 @@ import { useCallback, useState } from "react";
 import Calendar from './Calendar';
 import '../styles/input.css'
 
+// wenn home geöffnet wird nachdem es änderungen an dem aktiven schedule gab wirds nicht getrackt
+// TODO: -> in active schedule maybe keine ganze reference speichern sondern ne id
+
 export default function NextWorkouts({className}) {
     const {user, setUser} = useUser();
     const [schedule, setSchedule] = useState(user.activeSchedule)
