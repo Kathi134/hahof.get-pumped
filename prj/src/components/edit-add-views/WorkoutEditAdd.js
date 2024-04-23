@@ -28,7 +28,6 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
     const handleCategoryChange = useCallback((value) => {
         const categories = value.map(x => x.value);
         setCategories(categories.map(convertToSelectOption))
-        // TODO: order options in + workoutitem differently
     }, []);
 
     const saveChangesInMask = useCallback((updatedWorkoutItems) => {

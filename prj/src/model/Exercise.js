@@ -10,7 +10,6 @@ class Exercise {
         this.estimatedTime = estimatedTime !== 0 ? estimatedTime   
             : Category.getTimeExpenditure(150, this.categories);
         this.description = description ?? "";
-        // TODO: this.usesWeight -> for Crunches/Stretching
     }
 
     static add(user, item) {
