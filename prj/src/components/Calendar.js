@@ -52,7 +52,7 @@ export default function Calendar({className, schedule}) {
 
   const handleMonthChange = useCallback((data) => {
     setTimespan({from: data.firstDay, to: data.lastDay});
-  }, [setTimespan])
+  }, [])
 
   const Eventcalendar = lazy(() => import('@mobiscroll/react').then(module => ({ default: module.Eventcalendar })));
 

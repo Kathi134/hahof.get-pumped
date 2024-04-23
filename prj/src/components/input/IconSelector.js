@@ -15,7 +15,7 @@ export default function IconSelector({
         setIsSelecting(false)
         setSelected(event.value)
         selectionCallback(event.value)
-    }, [selectionCallback, setSelected, setIsSelecting]);
+    }, [selectionCallback]);
 
     const iconStyle = {color: em?'var(--orange)':'var(--black)', size: '1.2rem'}
     const selectedView = selected.name;

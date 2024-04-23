@@ -17,13 +17,13 @@ export default function TimeSpanInput({defaultValue, onChange, disabled}) {
         const newMinutes = Number(event.target.value);
         setMinutes(newMinutes);
         updateValue(newMinutes, seconds);
-    }, [setMinutes, updateValue, seconds]);
+    }, [updateValue, seconds]);
 
     const onSecondsChange = useCallback((event) => {
         const newSeconds = Number(event.target.value);
         setSeconds(newSeconds);
         updateValue(minutes, newSeconds);
-    }, [setSeconds, updateValue, minutes]);
+    }, [updateValue, minutes]);
 
     return (<>
         <span className="horizontal-container between">

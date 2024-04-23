@@ -22,7 +22,7 @@ export default function ExerciseEditAdd({add, edit, targetItem, clearEdit}) {
         setCategories(categories.map(convertToSelectOption))
         const time = Category.getTimeExpenditure(150, categories);
         setEstimatedTime(time);
-    }, [setEstimatedTime]);
+    }, []);
 
 
     const saveNew = useCallback(() => {
