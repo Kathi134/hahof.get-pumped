@@ -4,7 +4,7 @@ import { multiRemoveStyle, selectTheme } from "../../styles/SelectMultiRemoveCol
 import { SimpleCircleButton } from "../input/CircleButton";
 import { useUser } from '../../context/UserContext';
 import { convertToSelectOption } from '../../extentions';
-import { useRef, useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { Set, WorkoutItem } from '../../model/WorkoutItem';
 import AddSetButton from './AddSetButton';
 import SetList from '../SetList';
@@ -13,27 +13,28 @@ import { MdCancel } from 'react-icons/md';
 export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSave}) {
     const { user } = useUser();
     const exerciseOptions = user.exercises.map(convertToSelectOption);
-    const newExerciseInput = useRef();
-    const workingWeightInput = useRef();
-    const topWeightInput = useRef();
+
+    const [exercise, setExercise] = useState(edit ? convertToSelectOption(targetItem?.exercise) : exerciseOptions[0]);
+    const [workingWeight, setWorkingWeight] = useState(0);
+    const [topWeight, setTopWeight] = useState(0);
     const [sets, setSets] = useState(targetItem?.sets ?? []);
 
     const save = useCallback((event) => {
         event.preventDefault();
-        const exerciseSelection = newExerciseInput.current.getValue()[0]?.value;
+        const exerciseSelection = exercise.value;
 
         const item = 
             add ? new WorkoutItem(exerciseSelection, sets)
             : edit ? {...targetItem, exerciseSelection, sets}
             : {}
         onSave(item);
-    }, [newExerciseInput, sets, add, edit, targetItem, onSave]);
+    }, [exercise, sets, add, edit, targetItem, onSave]);
 
 
     const handleAddSetClick = useCallback((type) => {
         const value = type === 'top' 
-            ? Number(topWeightInput.current.value)
-            : Number(workingWeightInput.current.value);
+            ? Number(topWeight)
+            : Number(workingWeight);
         const newSet = ({
             'warmup': Set.calculateWarmUpFromWorkWeight(value),
             'work': new Set(value, 12),
@@ -41,7 +42,7 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
             'drop': Set.calculateDropSetFromWorkWeight(value),
         })[type];
         setSets([...sets, newSet]);
-    }, [topWeightInput, workingWeightInput, sets, setSets]);
+    }, [topWeight, workingWeight, sets, setSets]);
     
     function handleDeleteSetClick(item) {
         setSets(sets.filter(s => s.id !== item.id));
@@ -57,18 +58,26 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
             <SimpleCircleButton icon="save" onClick={save} size="1.1rem"/>
         </div>
 
-        <Select name='exercise' options={exerciseOptions} ref={newExerciseInput} required 
-            defaultValue={edit ? convertToSelectOption(targetItem?.exercise) : exerciseOptions[0]}
+        <Select name='exercise' options={exerciseOptions} required 
+            value={exercise} onChange={setExercise} // todo
             className="flex-item-extend" styles={multiRemoveStyle} theme={selectTheme} />    
         <label htmlFor='exercise'>Übung</label>
 
         <span className="horizontal-container between">
             <span className='half vertical-container'>
-                <span><input type="number" inputMode='numeric' name="workingWeight" ref={workingWeightInput}/> kg</span>
+                <span>
+                    <input type="number" inputMode='numeric' name="workingWeight" 
+                        value={workingWeight} onChange={(e) => setWorkingWeight(e.target.value)}/> 
+                    kg
+                </span>
                 <label htmlFor="workingWeight">Arbeitsgewicht</label>
             </span>
             <span className='half vertical-container'>
-                <span><input type="number" inputMode='numeric' name="topWeight" ref={topWeightInput}/> kg</span>
+                <span>
+                    <input type="number" inputMode='numeric' name="topWeight" 
+                        value={topWeight} onChange={(e) => setTopWeight(e.target.value)}/> 
+                    kg
+                </span>
                 <label htmlFor="topWeight">Topsatz-Gewicht</label>
             </span>
         </span>        
