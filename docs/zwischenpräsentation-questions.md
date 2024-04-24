@@ -1,3 +1,10 @@
+Sie finden in der Abgabe den aktuellen Stand meiner Studienarbeit zum Thema Workout-Planner als Zip-Ordner. Das Projekt ist grundsätzlich auf mobile-first ausgerichtet.
+
+Falls Ihnen ein Git-Repo lieber ist, finden Sie das Projekt unter [https://gitlab.hof-university.de/kreiner/get-pumped](https://gitlab.hof-university.de/kreiner/get-pumped). Ich habe Sie hier bereits mit Developer-Rolle hinzugefügt.
+Bitte nutzen Sie dabei für das Allgemeine Feedback nur den Branch main. (Die anderen beiden Branches beziehen sich auf Frage 1 und sind im Bezug auf andere Implementierungen teilweise outdated)
+
+Im Folgenden habe ich einige konkrete Fragen meinerseits formuliert.
+
 # Fragen
 ## 1. Model Management - möglichst dynamische Nutzung von local Storage
 - Aktuell speichere ich ein einziges User-Objekt, an dem alle weiteren Entitäten hängen. Ich verwalte dieses mit einer eigenen Hook useLocalStorage:
@@ -20,11 +27,14 @@
     - Wenn ein Workoutitem geändert wird, muss ich auf jeder Hierarchie-Ebene die Relation updaten, damit alles richtig persistiert und schließlich der user-State geupdatet wird.
     - ```javascript
       const updatedWorkoutItem = {...targetItem, ...changes}
-      const updatedWorkoutItems = workoutItems.map(wi => wi.id === targetItem.id ? updatedWorkoutItem : wi);
+      const updatedWorkoutItems = workoutItems
+        .map(wi => wi.id === targetItem.id ? updatedWorkoutItem : wi);
       const updatedWorkout = {...targetWorkout, updatedWorkoutItems}
-      const updatedWorkouts = schedule.workouts.map(w => w.id === targetWorkout.id ? updatedWorkout : w);
+      const updatedWorkouts = schedule.workouts
+        .map(w => w.id === targetWorkout.id ? updatedWorkout : w);
       const updatedSchedule = {...targetSchedule, workouts: updatedWorkouts}
-      const updatedSchedules = user.schedules.map(s => s.id === targetSchedule.id ? updatedSchedule : s);
+      const updatedSchedules = user.schedules
+        .map(s => s.id === targetSchedule.id ? updatedSchedule : s);
       const updatedUser = { ...user, schedules: updatedSchedules };
       
       setUser({...updatedUser})
@@ -45,7 +55,8 @@
               this.id = uuidv4();
               this.name = name;
               this.intervalDays = Number(intervalDays);
-              this.beginningDay = isNaN(Number(beginningDay)) ? undefined : Number(beginningDay);
+              this.beginningDay = isNaN(Number(beginningDay)) ? undefined 
+                : Number(beginningDay);
               this.workouts = workouts ?? [];
           }  
           static add(user, item) {
@@ -54,7 +65,8 @@
               return updatedUser
           }  
           static update(user, id, properties) {
-              const updatedSchedules = user.schedules.map(s => s.id === id ? {...s, ...properties} : s);
+              const updatedSchedules = user.schedules
+                .map(s => s.id === id ? {...s, ...properties} : s);
               const updatedUser = { ...user, schedules: updatedSchedules };
               return updatedUser
           }
@@ -66,6 +78,7 @@
 - Beispiel: 
     - ```javascript          
       // aus Exercise-Model
+
       function getExercises() {
           if(!localStorage.getItem('exercises')) {
               persist(EXERCISE_DUMP);
@@ -89,6 +102,7 @@
       ```
     - ```javascript
       // aus Exercise-List-Component mit Lösch-Funktionalität
+
       const [exercises, setExercises] = useState(readExercises())
       
       const handleDelete = useCallback((value) => {
