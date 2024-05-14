@@ -1,0 +1,5 @@
+- react-router-dom
+- @mobiscroll/react
+- react-icons
+- react-spinners/BeatLoader
+- react-select
