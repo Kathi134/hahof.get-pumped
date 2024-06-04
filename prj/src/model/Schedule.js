@@ -77,7 +77,7 @@ function nextWorkouts(schedule, from, to) {
         while(loopDate < to) {
             days = [...days, {date: loopDate, workout: element}]
             loopDate = new Date(loopDate)
-            loopDate.setDate(loopDate.getDate() + schedule.intervalDays)
+            loopDate.setDate(loopDate.getDate() + Number(schedule.intervalDays))
         }
         return days
     })
