@@ -50,7 +50,7 @@ function SquareChain({ numberOfSquares, objectAtIndex, beginningDay, onDeleteCon
                             <span className="icon-box padding-right" onClick={() => handleDeleteClick(objectAtIndex[i])}><RxCross2/></span>
                           </>
                         : <LinkCircleButton icon="tiny-add" color="var(--mediumgrey)" size="1rem" 
-                            to={{pathname: './create', search: `?day=${(i + (beginningDay ?? 0)) % numberOfSquares}`}}/>
+                            to={{pathname: './create', search: `?day=${i}`}}/>
                     }
                 </div>
             </td>
