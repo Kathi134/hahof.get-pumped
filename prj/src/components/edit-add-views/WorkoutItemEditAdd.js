@@ -8,7 +8,7 @@ import { useState, useCallback } from 'react';
 import { Set, WorkoutItem } from '../../model/WorkoutItem';
 import AddSetButton from './AddSetButton';
 import SetList from '../SetList';
-import { MdCancel } from 'react-icons/md';
+import Back from './Back';
 
 export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSave}) {
     const { user } = useUser();
@@ -52,7 +52,7 @@ export default function WorkoutItemEditAdd({add, edit, targetItem, onBack, onSav
 
     return (<tr><td><div className='vertical-container'>
         <div className='horizontal-container bottom-margin between'>
-            <MdCancel onClick={onBack} color="var(--mediumgrey)" size="1.1rem"/>
+            <Back onClick={onBack} size="1.1rem"/>
             { add ? <h3>Neue {text}</h3> : <></>}
             { edit ? <h3>{text} bearbeiten</h3> : <></>}
             <SimpleCircleButton icon="save" onClick={save} size="1.1rem"/>
