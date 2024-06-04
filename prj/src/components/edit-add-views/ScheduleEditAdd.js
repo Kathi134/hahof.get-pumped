@@ -18,12 +18,14 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     });
 
     const saveNew = useCallback(() => {
-        const newSchedule = new Schedule(name, intervalDays, [], beginningDay.value);
+        const beginningDayValue = Number(intervalDays) === 7 ? beginningDay.value : undefined
+        const newSchedule = new Schedule(name, intervalDays, [], beginningDayValue);
         setUser(user => Schedule.add(user, newSchedule));
     }, [name, intervalDays, beginningDay, setUser]);
 
     const saveEdit = useCallback(() => {
-        setUser(user => Schedule.update(user, targetItem.id, {name, intervalDays, beginningDay: beginningDay.value}))
+        const beginningDayValue = Number(intervalDays) === 7 ? beginningDay.value : undefined
+        setUser(user => Schedule.update(user, targetItem.id, {name, intervalDays, beginningDay: beginningDayValue}))
         clearEdit();
     }, [name, intervalDays, beginningDay, targetItem, setUser, clearEdit]);
 
@@ -44,11 +46,15 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
                 <span><input type="number" name="interval" value={intervalDays} onChange={(e) => setIntervalDays(e.target.value)}/> Tage</span>
                 <label htmlFor="interval">Trainingsintervall</label>
 
-                <Select 
-                    onChange={setBeginningDay} name="beginningDay"
-                    styles={multiRemoveStyle} theme={selectTheme} isClearable 
-                    options={options} value={beginningDay} />
-                <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>
+                {Number(intervalDays) === 7 
+                ? <>
+                    <Select 
+                        onChange={(v) => setBeginningDay(Number(v))} name="beginningDay"
+                        styles={multiRemoveStyle} theme={selectTheme} isClearable 
+                        options={options} value={beginningDay} />
+                    <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>
+                </>
+                : <></>}
             </div>
         </EditAddTemplate>
     </>);
