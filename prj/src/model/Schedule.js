@@ -34,25 +34,18 @@ const SCHEDULE_DUMP = [
     new Schedule("Oberkörper-Unterkörper-Split", 4, [3,4].map(i => WORKOUT_DUMP[i])),
 ]
 
+
 function clearISOTime(dateObj) {
     dateObj.setHours(14)
     dateObj.setMinutes(0)
     dateObj.setSeconds(0)
 }
 
-function max(a, b) {
-    if (a>b) 
-        return a
-    return b
-}
-
-
 function getDaysPassedBetweenDates(since, to) {
     const timeDiff = since.getTime() - to.getTime();
     const daysDiff = Math.round(timeDiff / (1000 * 3600 * 24));
     return Math.abs(daysDiff)
 }
-
 
 function nextWorkouts(scheduleStart, schedule, from, to) {
     const today = new Date();
