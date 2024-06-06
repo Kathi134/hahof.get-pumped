@@ -49,7 +49,7 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
                 {Number(intervalDays) === 7 
                 ? <>
                     <Select 
-                        onChange={(v) => setBeginningDay(Number(v))} name="beginningDay"
+                        onChange={(v) => setBeginningDay(v)} name="beginningDay"
                         styles={multiRemoveStyle} theme={selectTheme} isClearable 
                         options={options} value={beginningDay} />
                     <label htmlFor="beginningDay">Wochentag des Plan-Beginns</label>
