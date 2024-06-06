@@ -14,7 +14,7 @@ export default function NextWorkouts({className}) {
     const [schedule, setSchedule] = useState(getScheduleFromId(user.activeSchedule) ?? undefined)
     
     const handleSelectionSave = useCallback((value) => {
-        const updatedUser = { ...user, activeSchedule: value.id };
+        const updatedUser = { ...user, activeSchedule: value.id, activeScheduleBegin: new Date() };
         setUser(updatedUser);
         setSchedule(getScheduleFromId(value.id));
     }, [getScheduleFromId, setUser, user]);

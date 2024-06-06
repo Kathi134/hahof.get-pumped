@@ -8,6 +8,7 @@ class User {
         this.schedules = SCHEDULE_DUMP;
         this.exercises = EXERCISE_DUMP;
         this.activeSchedule = undefined;
+        this.activeScheduleBegin = undefined;
     }
 
     static update(user, properties) {

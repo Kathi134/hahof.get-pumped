@@ -46,36 +46,45 @@ function max(a, b) {
     return b
 }
 
-// todo wenn dienstag ist und das workout am montag beginnt, will ich trd die do, sa termine schon sehen
-function nextWorkouts(schedule, from, to) {
+
+function getDaysPassedBetweenDates(since, to) {
+    const timeDiff = since.getTime() - to.getTime();
+    const daysDiff = Math.round(timeDiff / (1000 * 3600 * 24));
+    return Math.abs(daysDiff)
+}
+
+
+function nextWorkouts(scheduleStart, schedule, from, to) {
+    const today = new Date();
     if(!schedule || schedule.workouts.length === 0)
         return []
-
-    const today = new Date();
-    from = from || new Date(today.getFullYear(), today.getMonth(), 1, 14);
-    if(!to) {
-        to = new Date(from)
-        to.setDate(from.getDate() + 41)
-    }
-    from = max(from, today)
-    if(schedule.beginningDay !== undefined) {
-        const start = schedule.beginningDay
-        const todayDayBeginningWithMonday = (today.getDay() +6) % 7
-        
-        if(todayDayBeginningWithMonday < start)
-            from.setDate(today.getDate() + (start-todayDayBeginningWithMonday))
-        else if(start < todayDayBeginningWithMonday)
-            from.setDate(today.getDate() + (start-(todayDayBeginningWithMonday-7)))
-    }
+    
+    from = from || new Date(today.getFullYear(), today.getMonth(), 1, 14); 
     clearISOTime(from)
+    to = to || new Date(from.getFullYear(), from.getMonth(), from.getDate() + 41, 14);
     clearISOTime(to)
 
-    return schedule.workouts.map(element => {
+    let indexOfFromInCycle
+    if(Number(schedule.intervalDays) === 7) {
+        const beginningDay = schedule.beginningDay ?? 0
+        indexOfFromInCycle = (7 - beginningDay) % 7
+    } 
+    else {
+        const daysPassedSinceScheduleStart = getDaysPassedBetweenDates(from, scheduleStart)
+        indexOfFromInCycle = daysPassedSinceScheduleStart % schedule.intervalDays
+    }
+
+    return schedule.workouts.map(w => {        
+        const day = from.getDate() + (((w.pointOfTimeInInterval + schedule.intervalDays) - indexOfFromInCycle) % schedule.intervalDays)
+        let firstAffectedDateInRange = new Date(from.getFullYear(), from.getMonth(), day, 14);
+        clearISOTime(firstAffectedDateInRange)
+
         let days = []
-        let loopDate = new Date(from)
-        loopDate.setDate(from.getDate() + element.pointOfTimeInInterval);
+        let loopDate = new Date(firstAffectedDateInRange)
         while(loopDate < to) {
-            days = [...days, {date: loopDate, workout: element}]
+            if(loopDate >= today) {
+                days = [...days, {date: loopDate, workout: w}]  
+            }
             loopDate = new Date(loopDate)
             loopDate.setDate(loopDate.getDate() + Number(schedule.intervalDays))
         }
@@ -84,5 +93,6 @@ function nextWorkouts(schedule, from, to) {
     .reduce((a,b) => [...a, ...b])
     .sort((a,b) => a.date > b.date);
 }
+
 
 export {Schedule, SCHEDULE_DUMP, nextWorkouts};

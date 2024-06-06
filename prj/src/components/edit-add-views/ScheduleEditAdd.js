@@ -18,13 +18,13 @@ export default function ScheduleEditAdd({add, edit, targetItem, clearEdit}) {
     });
 
     const saveNew = useCallback(() => {
-        const beginningDayValue = Number(intervalDays) === 7 ? beginningDay.value : undefined
+        const beginningDayValue = Number(intervalDays) === 7 ? beginningDay?.value : undefined
         const newSchedule = new Schedule(name, intervalDays, [], beginningDayValue);
         setUser(user => Schedule.add(user, newSchedule));
     }, [name, intervalDays, beginningDay, setUser]);
 
     const saveEdit = useCallback(() => {
-        const beginningDayValue = Number(intervalDays) === 7 ? beginningDay.value : undefined
+        const beginningDayValue = Number(intervalDays) === 7 ? beginningDay?.value : undefined
         setUser(user => Schedule.update(user, targetItem.id, {name, intervalDays, beginningDay: beginningDayValue}))
         clearEdit();
     }, [name, intervalDays, beginningDay, targetItem, setUser, clearEdit]);

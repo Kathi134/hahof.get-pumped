@@ -1,11 +1,12 @@
 
 
 import { setOptions, localeDe  } from '@mobiscroll/react';
-import { Suspense, useCallback, useMemo, useState, lazy } from 'react';
+import { Suspense, useCallback, useMemo, useState, lazy, useEffect } from 'react';
 import { nextWorkouts } from '../model/Schedule';
 import { secondsToHumanReadable } from '../extentions';
 import { Loading } from './Loading';
 import '../styles/custom-calendar.css';
+import { useUser } from '../context/UserContext';
 
 
 setOptions({
@@ -16,10 +17,11 @@ setOptions({
 
 export default function Calendar({className, schedule}) {
   const [timespan, setTimespan] = useState({from: undefined, to: undefined})
+  const {user} = useUser();
 
   const events = useMemo(
-    () => nextWorkouts(schedule, timespan.from, timespan.to).map(convertToDisplayableEvent),
-    [schedule, timespan]
+    () => nextWorkouts(user.activeScheduleBegin, schedule, timespan.from, timespan.to).map(convertToDisplayableEvent),
+    [schedule, timespan, user.activeScheduleBegin]
   );
 
   const myView = useMemo(() => ({
@@ -60,7 +62,8 @@ export default function Calendar({className, schedule}) {
     <Suspense fallback={<Loading className={className} />}>
       <Eventcalendar
         clickToCreate={false} dragToCreate={false} dragToMove={false} dragToResize={false} eventDelete={false} 
-        renderEventContent={customEventContent} data={events} view={myView} onPageChange={handleMonthChange}
+        renderEventContent={customEventContent} data={events} view={myView} 
+        onPageChange={handleMonthChange} onPageLoading={handleMonthChange}
         className={className} 
       />
     </Suspense>

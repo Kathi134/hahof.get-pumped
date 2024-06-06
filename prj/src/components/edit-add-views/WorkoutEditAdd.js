@@ -32,7 +32,7 @@ export default function WorkoutEditAdd({add, edit, targetItem, clearEdit, forSch
 
     const saveChangesInMask = useCallback((updatedWorkoutItems) => {
         setWorkoutItems(updatedWorkoutItems);
-        setEstimatedTime(updatedWorkoutItems.map(w => Number(w.usedTime)).reduce((a,b) => a+b))
+        setEstimatedTime(updatedWorkoutItems.map(w => Number(w.usedTime)).reduce((a,b) => a+b, 0))
     }, []);
 
 
