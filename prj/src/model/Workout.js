@@ -33,9 +33,15 @@ class Workout {
         return updatedSchedule;
     }
 
-    static destroy(user, item) {
-        const updatedSchedules = user.schedules.filter(s => s.id !== item.id)
-        const updatedUser = {...user, schedules: updatedSchedules}
+    static destroy(schedule, user, item) {
+        const updatedWorkouts = schedule.workouts.filter(w => w.id !== item.id);
+        const updatedSchedules = user.schedules.map(s => {
+            return s.id === schedule.id
+                ? {...s, workouts: updatedWorkouts}
+                : s;
+        })
+        console.log(updatedSchedules)
+        const updatedUser = { ...user, schedules: updatedSchedules };
         return updatedUser
     }
 }

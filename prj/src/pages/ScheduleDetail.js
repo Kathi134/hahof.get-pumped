@@ -7,7 +7,7 @@ import ScheduleEditAdd from "../components/edit-add-views/ScheduleEditAdd";
 import SquareChain from "../components/input/SquareChain";
 import WEEKDAYS from '../model/Weekday'
 import PropertyDisplay from "../components/PropertyDisplay";
-
+import { Workout } from "../model/Workout";
 
 export default function ScheduleDetail() {
     const {id} = useParams();
@@ -20,14 +20,7 @@ export default function ScheduleDetail() {
     schedule.workouts.forEach(w => workoutAtDay[w.pointOfTimeInInterval] = w);
 
     const deleteWorkout = useCallback((item) => {
-        const updatedWorkouts = schedule.workouts.filter(w => w.id !== item.id);
-        const updatedSchedules = user.schedules.map(s => {
-            if(s.id === schedule.id) { 
-                return {...s, workouts: updatedWorkouts}
-            }
-            return s;
-        })
-        const updatedUser = { ...user, schedules: updatedSchedules };
+        const updatedUser = Workout.destroy(schedule, user, item)
         setUser(updatedUser);
     }, [schedule, user, setUser]);
 
