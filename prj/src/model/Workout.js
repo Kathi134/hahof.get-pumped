@@ -40,7 +40,6 @@ class Workout {
                 ? {...s, workouts: updatedWorkouts}
                 : s;
         })
-        console.log(updatedSchedules)
         const updatedUser = { ...user, schedules: updatedSchedules };
         return updatedUser
     }
