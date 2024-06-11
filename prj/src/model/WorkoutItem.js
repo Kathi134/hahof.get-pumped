@@ -14,10 +14,6 @@ class WorkoutItem {
         return Number(sets.length) * Number(exercise.estimatedTime);
     }
 
-    static add() {
-
-    }
-
     static update(workout, id, properties) {
         const updatedWorkoutItems = workout.workoutItems.map(wi => {   
             if(wi.id === id) {
@@ -30,10 +26,6 @@ class WorkoutItem {
         });
         const updatedWorkout = {...workout, workoutItems: updatedWorkoutItems};
         return updatedWorkout;
-    }
-
-    static destroy() {
-
     }
 }
 

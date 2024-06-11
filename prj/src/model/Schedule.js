@@ -63,7 +63,7 @@ function nextWorkouts(scheduleStart, schedule, from, to) {
         indexOfFromInCycle = (7 - beginningDay) % 7
     } 
     else {
-        const daysPassedSinceScheduleStart = getDaysPassedBetweenDates(from, scheduleStart)
+        const daysPassedSinceScheduleStart = getDaysPassedBetweenDates(from, scheduleStart || today)
         indexOfFromInCycle = daysPassedSinceScheduleStart % schedule.intervalDays
     }
 

@@ -33,6 +33,3 @@ function App() {
 }
 
 export default App;
-
-// TODO: instead of using user.schedule.bla provide Schedule::find and use user internally (take user as parameter)
-// TODO: move model changes (create, read, update, delete) to models -> return the updated user Entity -> setUser() in each component (or maybe even global with a hook?)
